@@ -10,8 +10,10 @@ Both proposed transfers conserve the total. Only the transfer of three units pas
 Sections 3 and 4 distinguish preservation of visible steps from independent
 commit. Sections 5 and 6 count discovery probes and the edits that must
 refresh auxiliary state. Section 7 counts the version checks needed before
-the rule's scope is known. Section 8 solves a weighted choice of cached
-bindings. Section 10 compares the two encodings on the same CKB cases.
+the rule's scope is known and derives the minimum exponential rate with
+a fractional false-invalidation budget. Section 8 solves a weighted choice
+of cached bindings. Section 10 includes a signed replay and a CKB equality
+microbenchmark as well as the paired manifest cases.
 
 ## Reproduction
 
@@ -23,7 +25,10 @@ Lean 4.19.0 with `Std`. Run from the paper directory with assertions enabled.
 tectonic paper.tex
 (cd zh && tectonic paper.tex)
 python3 -B evidence/evaluate.py
-(cd formal && lean LedgerSemantics.lean)
+(cd formal && lean LedgerSemantics.lean && lean CertificateBounds.lean)
+python3 -B evidence/cover.py
+python3 -B evidence/certification.py
+python3 -B evidence/certificate_meter.py --debugger /path/to/ckb-debugger
 ```
 
 The [evaluator](evidence/evaluate.py) reports the finite check counts,
@@ -36,8 +41,22 @@ reader-cover equivalence and the private and universal rule example.
 The general transition results are in `commuting_square`, `Bisim.symm` and
 `Bisim.lift_run`. The latter matches infinite executions using classical
 choice. `ProbeTree.all_true_reads` and `ProbeTree.refresh_of_unread_edit`
-cover conjunction and the unread edit implication. The counting, entropy,
-weighted optimisation and conditional query arguments are paper proofs.
+cover conjunction and the unread edit implication.
+
+[CertificateBounds.lean](formal/CertificateBounds.lean) proves the
+all-scopes and fixed-layer inequalities using write and deletion masks,
+the incidence sum bound and membership in a block cover. The arguments
+for subset-size ranking, real-valued asymptotics, covering-code existence,
+weighted optimisation and conditional dynamic queries are in the paper.
+
+The [signed replay](evidence/certification.py) uses Ed25519 via OpenSSL
+and records all experimental cases in [its JSON output](evidence/certification-results.json).
+The [CKB cycle measurement](evidence/certificate_meter.py) compiles a
+small equality loop with Clang and LLD to RISC-V and runs it under the
+standalone debugger. The [archived results](evidence/certificate-cycles.json)
+include tool versions. The dependency positions in these fixtures are
+fixed. They measure an equality kernel and do not implement a deployable
+certificate protocol.
 
 [Maintenance checks](evidence/maintenance.py) test 256 advice functions on
 one three-bit row and 11 cache layouts on a four-bit row. These are finite

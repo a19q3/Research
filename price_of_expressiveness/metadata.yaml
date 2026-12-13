@@ -2,7 +2,7 @@ schema_version: 1
 id: price-of-expressiveness
 type: research-paper
 slug: price_of_expressiveness
-title: "The Price of Expressiveness: Semantic Preservation, Structural Complexity and Computational Lower Bounds in Generalised UTXO Systems"
+title: "The Price of Expressiveness: Semantic Preservation and Certification Complexity in Generalised UTXO Systems"
 authors:
   - name: Arthur Zhang
 date: "2026-12-13"
@@ -32,6 +32,12 @@ artifacts:
   chinese_ledger_model_svg: zh/figures/ledger-model.svg
   chinese_ledger_model_pdf: zh/figures/ledger-model.pdf
   lean: formal/LedgerSemantics.lean
+  certification_lean: formal/CertificateBounds.lean
+  certification_cover: evidence/cover.py
+  certification_replay: evidence/certification.py
+  certification_replay_data: evidence/certification-results.json
+  certification_meter: evidence/certificate_meter.py
+  certification_meter_data: evidence/certificate-cycles.json
   finite_evaluator: evidence/evaluate.py
   maintenance_checks: evidence/maintenance.py
   diagram_generator: evidence/diagrams.py
@@ -63,12 +69,9 @@ build:
   command: tectonic paper.tex
   chinese_command: cd zh && tectonic paper.tex
 summary: >
-  A rule installation can invalidate a signed transfer even when its input
-  remains live and its obligations are unchanged. In a generalised UTXO
-  ledger with immutable equality certificates, the sets of version readers
-  determine which transfers survive. The paper bounds checks per proposal
-  under a budget on version replacements, gives a tight advice–probe bound
-  for resource bindings and quantifies which edits must refresh auxiliary
-  information. An exact weighted optimum selects cached bindings under a
-  bit budget. The empirical section compares inline and shared manifests on
-  paired CKB transactions. Lean lemmas and finite checks accompany the proofs.
+  Fixed version-equality certificates can become stale on an unrelated
+  rule installation. The paper bounds the maximum number of checks per
+  proposal under fixed write and false-invalidation budgets, using unions
+  of reader sets and asymmetric coverings. It derives sharp exponential
+  rates, constructs a finite four-block cover, and reports signed replay
+  and CKB VM measurements. Lean checks finite counting components.

@@ -21,9 +21,13 @@ step and the two-flag example. The machine-checked certificate lemmas establish
 \eqref{eq:readers}, the equivalence with an exact cover of the incidence
 relation, the single-write reader condition, the impossibility
 of using one address per proposal for the private and universal edits with
-one write, and correctness of the two-address construction. The cardinality
-and asymptotic arguments, the optimisation over partitions and the reduction
-to dynamic queries are proofs on paper.
+one write, and correctness of the two-address construction. The finite counting file proves the padded-word bound, the unordered
+mask cover inequality, the layer inequality via compression to stale
+positions, and the incidence sum bound. It also checks the membership rule for
+block covers. The subset-size ranking, real-valued asymptotic analysis
+and covering-code existence arguments are paper proofs. The optimisation
+over partitions and the reduction to dynamic queries are also proved
+in the text.
 
 The finite evaluator checks the consequences in Table~\ref{tab:checks}.
 It uses a reference extractor and a dispatcher that reconstructs the plan
@@ -72,6 +76,85 @@ one recipient. The owner must sign and the recipient must differ from the
 owner. Inline and separately referenced rules give the same successor
 owner and rule in all 54 cases, including 10 approvals. These tests model
 signer identity directly.
+
+\subsection{Certification replay and CKB cycle measurements}
+\label{sec:certificate-replay}
+
+For each $n\in\{64,128,256\}$ we generate $n$ Ed25519-signed intents
+with distinct consuming inputs and distinct successors. In five
+independent trials the rule selects one endpoint, an aligned block of
+size $n/8$, every other endpoint, a seeded uniform subset of size $n/8$,
+or all endpoints. Each trial uses an installation followed by a revision
+on the same scope. Each edit changes the authenticated answer for the
+same set of endpoints. No intent is consumed during a trial. A row
+contains the version of one possible rule, with zero representing
+absence. We use the version as the complete row answer for this
+workload and supply all required application evidence. The underlying
+transfer remains legal after an edit if the certificate is refreshed.
+
+We compare a global version, endpoint versions, four group versions,
+one version per node of a binary hierarchy, and at $n=64$ the
+four-block construction of Section~\ref{sec:approximation}. In the
+hierarchy an edit writes the maximal subtrees contained in the scope.
+For each equality layout we compute the stale set from the addresses
+changed. In Table~\ref{tab:certification-replay} every stale certificate
+requires a replacement signature because the signature binds the
+certificate. The address column counts only bytes in eight-byte
+version values. It excludes address labels, stored incidence indices,
+root publication and cell overhead.
+
+\begin{table}[htbp]
+\centering\small
+\caption{One edit selecting alternate endpoints. The replay reports
+equality layouts at 64 and 256 endpoints and includes both installations
+and revisions, which have the same counts.}
+\label{tab:certification-replay}
+\begin{tabular}{@{}r l rrrr@{}}
+\toprule
+$n$ & Equality layout & Checks (max.) & Writes & False / re-sign & Version bytes\\
+\midrule
+64 & Global & 1 & 1 & $32\,/\,64$ & 8\\
+64 & Endpoint & 1 & 32 & $0\,/\,32$ & 512\\
+64 & Four groups & 1 & 4 & $32\,/\,64$ & 32\\
+64 & Binary hierarchy & 7 & 32 & $0\,/\,32$ & 1,016\\
+64 & Radius one per block & 5,910 & 4 & $4\,/\,36$ & 349,824\\
+256 & Global & 1 & 1 & $128\,/\,256$ & 8\\
+256 & Endpoint & 1 & 128 & $0\,/\,128$ & 2,048\\
+256 & Four groups & 1 & 4 & $128\,/\,256$ & 32\\
+256 & Binary hierarchy & 9 & 128 & $0\,/\,128$ & 4,088\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the refreshable design a current authenticated root commits to a
+binary Merkle tree of the complete rows. The application authorises
+the same intent. An unsigned witness binds the row and its position
+to the current root. The ledger must maintain this authenticated state
+atomically and make openings available. For all three sizes every old
+opening failed under the new root in every trial. Every refreshed
+opening verified. When all pending owners require a fresh opening,
+the totals are 12,800, 29,696 and 67,584 bytes for $n=64,128,256$,
+respectively, without sharing paths in transit. The row and hash
+state materialised by the proof provider occupies 4,576, 9,184
+and 18,400 bytes, excluding tree metadata. At each edit we verify
+the sampled signatures with and without certificate binding. The
+intent-only design needs zero re-signatures even when a new obligation
+requires fresh evidence. This comparison assumes that authorisation
+permits that evidence to be supplied without another signature.
+
+We also meter the equality loop on the CKB VM in a resolved transaction
+fixture. The consumed cell holds the expected versions. In the fixture,
+dependency position identifies the corresponding current version and
+each version occupies a separate Cell. The debugger reports 2,186,
+8,408, 9,445 and 10,482 cycles for 1, 7, 8 and 9 matching comparisons.
+Making the last comparison fail changes each total by two cycles.
+The 5,910-dependency case hits the dependency expansion limit during
+resolution, before script execution. The fixture measures positional
+reads and equality. A deployed design must also authenticate address
+identity, rule content and freshness. The Merkle replay reports proof
+bytes and hash work. It supplies no CKB cycle measurement for proof
+refresh. Results exclude full transaction propagation, confirmation and
+storage charges. The recorded artifacts specify the tool versions.
 
 \subsection{What changes when a manifest is shared?}
 

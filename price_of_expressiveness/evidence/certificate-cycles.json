@@ -1,0 +1,26 @@
+{
+  "debugger": "ckb-debugger 1.1.1",
+  "compiler": "clang version 23.1.5",
+  "binary_sha256": "c43652abbdf34daffb69c2f292077aa6fcd33c77af71d2d17df293c19ad2d3ff",
+  "cycles": {
+    "1": {
+      "current": 2186,
+      "last_stale": 2184
+    },
+    "7": {
+      "current": 8408,
+      "last_stale": 8406
+    },
+    "8": {
+      "current": 9445,
+      "last_stale": 9443
+    },
+    "9": {
+      "current": 10482,
+      "last_stale": 10480
+    },
+    "5910": {
+      "resolution": "OverMaxDepExpansionLimit"
+    }
+  }
+}

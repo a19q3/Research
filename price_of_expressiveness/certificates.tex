@@ -1,4 +1,4 @@
-\section{Which prepared certificates survive an edit?}
+\section{Certification complexity under dynamic rules}
 \label{sec:pins}
 
 Consider $n$ unspent outputs with distinct owners. Each owner has prepared
@@ -163,9 +163,107 @@ per edit. The block construction achieves exact invalidation.}
 
 At $n=64$ and $u=4$ the lower bound is 8,349 checks and the block
 construction uses 32,768 (Figure~\ref{fig:versions}). Allowing four false
-invalidations reduces the lower bound to 219. Whether a scheme can realise
-that reduction is a separate optimisation problem. At $u=32$ the bounds for
+invalidations reduces the lower bound to 219. The next subsection gives a construction with a smaller cost than the exact block design. At $u=32$ the bounds for
 exact invalidation meet at two checks.
+
+\subsection{Allowing false invalidations}
+\label{sec:approximation}
+
+The exact problem asks for a family of maximum degree $p$ whose unions of
+at most $u$ members include every subset of $[n]$. A family with this
+property is a $u$-base in the terminology of Ellis and Sudakov
+\cite{ellis2011}. Conjecture~2.3 of Frein, L\'ev\^eque and Seb\H{o}
+\cite{frein2008} asks whether the maximum degree is at least
+$2^{\lceil n/u\rceil-1}$ when the chosen members must be pairwise
+disjoint. The same bound for the ledger model would imply their
+conjecture, since the ledger permits overlapping reader sets. The
+available cardinality results for disjoint generators do not settle this
+maximum-degree question.
+
+Allowing false invalidations changes the set system. Every subset must
+be contained in the union of at most $u$ members, with at most $h$
+extra elements. For $u=1$ this is a downward asymmetric covering code
+\cite{cooper2002}, with the largest coordinate incidence as objective.
+For arbitrary $u$ the centres of this code must themselves arise as
+bounded unions. Write $p_*(n,u,h)$ for the minimum possible maximum
+incidence.
+
+\begin{corollary}[A fixed number of false invalidations]
+\label{thm:fixed-errors}
+For fixed $u,h$ as $n$ grows,
+\[
+ p_*(n,u,h)=\Omega_{u,h}\bigl(2^{n/u}/n^{h/u}\bigr),\qquad
+ p_*(n,u,h)=O_{u,h}\bigl(2^{n/u}/n^{\lfloor h/u\rfloor}\bigr).
+\]
+The asymptotic orders agree whenever $u$ divides $h$.
+\end{corollary}
+
+\begin{proof}
+With $m$ distinct reader sets, \eqref{eq:all} and
+$V(m,u)\le(m+1)^u$, $V(n,h)=O_h(n^h)$ give
+$m=\Omega_{u,h}(2^{n/u}/n^{h/u})$. The small-set entropy argument in
+Theorem~\ref{thm:arbitrary} still applies since its strict entropy
+inequality absorbs the polynomial factor. For the upper bound partition
+into $u$ nearly equal blocks. On a block of size $b$ use a downward
+covering code of radius $r=\lfloor h/u\rfloor$. The fixed-radius
+construction of Cooper, Ellis and Kahng \cite[Corollary~8]{cooper2002}
+uses $O_r(2^b/b^r)$ centres. Use those centres as reader sets. On each
+nonempty block intersection choose a covering superset. The edit writes
+at most $u$ addresses, includes every endpoint in scope, and adds at
+most $ur$ outside it. A block's maximum degree is at most its number of
+centres.
+\end{proof}
+
+At $n=64,u=h=4$, a deterministic greedy cover of radius one on 16
+coordinates uses 10,932 centres of maximum degree 5,910. Each centre
+covers itself and all sets obtained by deleting one element. Repeatedly
+choose the centre covering the most remaining nonempty targets,
+breaking ties by mask value, and remove the covered targets. Exhaustive
+checking of the $2^{16}$ block masks certifies the cover. Four copies
+give 43,728 addresses and cover every 64-endpoint scope with at most four
+writes and four false invalidations. In this case the interval for
+$p_*$ is $[219,5910]$. The gap remains material.
+
+\begin{theorem}[A fixed fraction of false invalidations]
+\label{thm:fractional-errors}
+For fixed $u\ge1$ and $0\le\alpha<1$, with $h=\lfloor\alpha n\rfloor$,
+\begin{equation}\label{eq:rate}
+ \lim_{n\to\infty}\frac{\log_2 p_*(n,u,h)}{n}
+  =\frac{(1+\alpha)\log_2(2/(1+\alpha))+\alpha\log_2\alpha}{u}.
+\end{equation}
+We set $0\log_2 0=0$. For $\alpha=1$, one common version gives $p_*=1$.
+\end{theorem}
+
+\begin{proof}
+For a scope layer with $k/n\to\theta$, put
+$q=\min(1,\theta+\alpha)$. The logarithm of the layer ratio in
+\eqref{eq:layer}, divided by $n$, tends to
+$H_2(\theta)-qH_2(\theta/q)$, with the value at zero taken by continuity.
+For $\theta\ge1-\alpha$ this expression is zero. Below that point it
+equals
+\[
+ -(1-\theta)\log_2(1-\theta)-(\theta+\alpha)\log_2(\theta+\alpha)
+       +\alpha\log_2\alpha.
+\]
+The maximum is at $\theta=(1-\alpha)/2$. Call its value $R(\alpha)$.
+It is positive for $\alpha<1$. Since $m\le np$ and
+$V(m,u)\le(m+1)^u$, the layer at this maximum gives the lower exponent
+$R(\alpha)/u$.
+
+For the upper exponent choose $u$ nearly equal blocks of size $b$ and
+local radius $r=\lfloor h/u\rfloor$. For the $k$-subsets of a block let
+$t=\min(b,k+r)$, $N=\binom bk$ and $B=\binom tk$. A uniformly chosen
+$t$-subset contains each fixed target with probability $B/N$ by double
+counting. With $\lceil(N/B)(1+\ln N)\rceil$ independent draws, the
+expected number of uncovered targets is less than one. A greedy choice
+also works by averaging over all $t$-subsets at each step. Combining
+these covers for all $k$ incurs only a polynomial factor on top of
+$\max_k N/B$. The uniform binomial entropy estimates have additive
+error $O(\log(b+1))$ in each logarithm. As $r/b\to\alpha$, maximising
+over the discrete layers therefore gives exponent $R(\alpha)$ per
+block. Using their centres as reader sets gives the stated upper
+exponent, since $b/n\to1/u$.
+\end{proof}
 
 \paragraph{Scope of the result.}
 The count concerns the version addresses that a prepared certificate must

@@ -20,7 +20,7 @@
 \hypersetup{
   pdftitle={The Price of Expressiveness},
   pdfauthor={Arthur Zhang},
-  pdfsubject={Semantic Preservation, Structural Complexity and Computational Lower Bounds in Generalised UTXO Systems}
+  pdfsubject={Semantic Preservation and Certification Complexity in Generalised UTXO Systems}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -41,8 +41,8 @@
 \begin{center}
 {\fontsize{23}{28}\selectfont The Price of Expressiveness\par}
 \vspace{6pt}
-{\large Semantic Preservation, Structural Complexity and\\
-Computational Lower Bounds in Generalised UTXO Systems\par}
+{\large Semantic Preservation and Certification Complexity\\
+in Generalised UTXO Systems\par}
 \vspace{12pt}
 {\large Arthur Zhang\par}
 \vspace{4pt}
@@ -50,20 +50,22 @@ Research draft \quad 13 December 2026
 \end{center}
 
 \begin{abstract}
-Two UTXO ledgers can admit the same sequences of transfers yet disagree
-on which signed transfers survive a rule change. We study transactions
-that certify a complete list of obligations by recording versions at
-preparation and testing them for equality at commit. If a new rule can
-apply to any subset of $n$ endpoints and can change at most $u$ versions,
-keeping every unaffected certificate valid while invalidating every affected
-one requires $\Theta_u(2^{n/u})$ checks per proposal in the worst case
-for fixed $u$. The proof counts unions of reader sets. We give finite
-bounds when some unnecessary invalidations are allowed and an exact
-trade-off for exact discovery by point probes. Each independently
-editable binding bit skipped by a row query must, if flipped alone,
-change the auxiliary information. In paired CKB
-runs with 16 validation groups, sharing a manifest saves 508,489 Type
-cycles on a split and costs 242,512 extra cycles on a rule attachment.
+A rule change can invalidate a signed transfer whose UTXO input
+remains live and whose effects are still legal. We study certificates
+that commit in advance to version addresses and test each recorded value
+for equality at commit. With $n$ endpoints, arbitrary rule scopes and
+at most $u$ version replacements per edit, exact invalidation requires
+$\Theta_u(2^{n/u})$ checks per proposal for fixed $u$. We reduce the
+problem to unions of reader sets with bounded maximum incidence.
+Allowing at most $h$ false invalidations preserves the exponential
+cost for fixed $h$. With $h=\lfloor\alpha n\rfloor$, we derive the exact
+exponential rate for each fixed $\alpha<1$. A block construction using
+asymmetric covering codes attains the rate. For $n=64$ and $u=h=4$
+we give a lower bound of 219 and a verified construction with 5,910
+checks. Replay with up to 256 signed intents quantifies re-signing
+and witness-refresh costs. A CKB experiment isolates the cycle cost
+of equality checks and exposes a dependency expansion limit in the
+one-Cell-per-version layout.
 \end{abstract}
 
 \section{Introduction}
@@ -120,6 +122,17 @@ the same trust assumptions? We first fix the observable actions and
 compare three ways to attach rules. We then ask which reads can be
 saved, which edits must become visible elsewhere and which prepared
 transactions those edits disturb.
+
+The certificate problem is the focus of this paper. Section~\ref{sec:pins}
+gives the finite counting bound, then derives the dependence on the
+false-invalidation budget. For a fixed number of writes, a fixed
+fraction of false invalidations changes the exponent of the minimum
+check count. A covering code on each block attains that exponent.
+We use the generalised UTXO model to identify the assumptions behind
+the reduction and to isolate the cost of freshness checks from the
+cost of discovering and evaluating rules. The replay in
+Section~\ref{sec:certificate-replay} compares equal-version certificates
+with refreshable witnesses and reports separate CKB cycle measurements.
 
 \section{Generalised UTXO semantics}
 \label{sec:model}
@@ -424,21 +437,20 @@ commit, even when composition of sequential behaviours succeeds.
 
 \section{Conclusion}
 
-Return to the four owners. A rule for $A$ and $C$ can change two private
-versions. With only one write, exact invalidation requires a version read
-by $A$ and $C$ alone. Admitting every scope thus requires reserving
-$2^n-1$ addresses before the first installation.
+A snapshot can support every scope of a future rule and still keep
+unaffected certificates usable. With exact version-equality freshness
+and a fixed write budget, doing both requires exponentially many
+version incidences. Permitting a fraction of false invalidations
+lowers the exponent at the rate of Theorem~\ref{thm:fractional-errors}.
+The numerical gap between the finite lower bound and the best
+construction here remains open.
 
-Before signing, each free bit skipped by a point query forces an auxiliary
-refresh on the corresponding edit. Known prices tell us which bits to copy.
-Can authenticated rows or proofs preserve locality, independent commits
-and cheap updates under the same trust assumptions?
-
-The answer for one write depends on the permitted scopes. Each endpoint
-checks one version per incident scope. For arbitrary scopes and several
-writes a gap remains between the covering bound and the construction.
-Cycle counts alone cannot tell us who can supply a fresh proof at commit
-or what that service costs.
+An implementation that authenticates updated evidence separately can
+preserve the old intent signature. The replay illustrates the work
+that moves to the index and witness provider under that design.
+A bound for such a design would need to price maintenance, what data
+a verifier can obtain, and how a prover acquires current state. The
+scope of those costs is specified by the commit interface.
 
 \clearpage
 \begingroup\small

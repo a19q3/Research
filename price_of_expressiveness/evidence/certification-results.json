@@ -1,0 +1,708 @@
+{
+  "signing_toolchain": "OpenSSL 4.1.0 23 Oct 2026",
+  "signatures_created": 502,
+  "edits_per_trial": 2,
+  "cases": {
+    "64": {
+      "point": {
+        "affected": 1,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 63,
+            "bound_resignatures": 64,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 512,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 15,
+            "bound_resignatures": 16,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 1016,
+            "max_equality_checks": 7
+          },
+          "radius_one_per_block": {
+            "writes": 1,
+            "false_invalidations": 1,
+            "bound_resignatures": 2,
+            "address_bytes": 349824,
+            "max_equality_checks": 5910
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 64,
+          "fresh_witness_bytes": 12800,
+          "hashes_per_verification": 7,
+          "changed_row_versions": 1,
+          "dirty_tree_nodes": 7,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 4576
+        }
+      },
+      "cluster": {
+        "affected": 8,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 56,
+            "bound_resignatures": 64,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 8,
+            "false_invalidations": 0,
+            "bound_resignatures": 8,
+            "address_bytes": 512,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 8,
+            "bound_resignatures": 16,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 8,
+            "address_bytes": 1016,
+            "max_equality_checks": 7
+          },
+          "radius_one_per_block": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 8,
+            "address_bytes": 349824,
+            "max_equality_checks": 5910
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 64,
+          "fresh_witness_bytes": 12800,
+          "hashes_per_verification": 7,
+          "changed_row_versions": 8,
+          "dirty_tree_nodes": 18,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 4576
+        }
+      },
+      "striped": {
+        "affected": 32,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 32,
+            "bound_resignatures": 64,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 32,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 512,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 32,
+            "bound_resignatures": 64,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 32,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 1016,
+            "max_equality_checks": 7
+          },
+          "radius_one_per_block": {
+            "writes": 4,
+            "false_invalidations": 4,
+            "bound_resignatures": 36,
+            "address_bytes": 349824,
+            "max_equality_checks": 5910
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 64,
+          "fresh_witness_bytes": 12800,
+          "hashes_per_verification": 7,
+          "changed_row_versions": 32,
+          "dirty_tree_nodes": 95,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 4576
+        }
+      },
+      "uniform": {
+        "affected": 8,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 56,
+            "bound_resignatures": 64,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 8,
+            "false_invalidations": 0,
+            "bound_resignatures": 8,
+            "address_bytes": 512,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 56,
+            "bound_resignatures": 64,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 8,
+            "false_invalidations": 0,
+            "bound_resignatures": 8,
+            "address_bytes": 1016,
+            "max_equality_checks": 7
+          },
+          "radius_one_per_block": {
+            "writes": 4,
+            "false_invalidations": 4,
+            "bound_resignatures": 12,
+            "address_bytes": 349824,
+            "max_equality_checks": 5910
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 64,
+          "fresh_witness_bytes": 12800,
+          "hashes_per_verification": 7,
+          "changed_row_versions": 8,
+          "dirty_tree_nodes": 35,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 4576
+        }
+      },
+      "all": {
+        "affected": 64,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 64,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 512,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 1016,
+            "max_equality_checks": 7
+          },
+          "radius_one_per_block": {
+            "writes": 4,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 349824,
+            "max_equality_checks": 5910
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 1,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 64,
+          "fresh_witness_bytes": 12800,
+          "hashes_per_verification": 7,
+          "changed_row_versions": 64,
+          "dirty_tree_nodes": 127,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 4576
+        }
+      }
+    },
+    "128": {
+      "point": {
+        "affected": 1,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 127,
+            "bound_resignatures": 128,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 1024,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 31,
+            "bound_resignatures": 32,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 2040,
+            "max_equality_checks": 8
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 128,
+          "fresh_witness_bytes": 29696,
+          "hashes_per_verification": 8,
+          "changed_row_versions": 1,
+          "dirty_tree_nodes": 8,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 9184
+        }
+      },
+      "cluster": {
+        "affected": 16,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 112,
+            "bound_resignatures": 128,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 16,
+            "false_invalidations": 0,
+            "bound_resignatures": 16,
+            "address_bytes": 1024,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 16,
+            "bound_resignatures": 32,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 16,
+            "address_bytes": 2040,
+            "max_equality_checks": 8
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 128,
+          "fresh_witness_bytes": 29696,
+          "hashes_per_verification": 8,
+          "changed_row_versions": 16,
+          "dirty_tree_nodes": 34,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 9184
+        }
+      },
+      "striped": {
+        "affected": 64,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 64,
+            "bound_resignatures": 128,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 64,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 1024,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 64,
+            "bound_resignatures": 128,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 64,
+            "false_invalidations": 0,
+            "bound_resignatures": 64,
+            "address_bytes": 2040,
+            "max_equality_checks": 8
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 128,
+          "fresh_witness_bytes": 29696,
+          "hashes_per_verification": 8,
+          "changed_row_versions": 64,
+          "dirty_tree_nodes": 191,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 9184
+        }
+      },
+      "uniform": {
+        "affected": 16,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 112,
+            "bound_resignatures": 128,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 16,
+            "false_invalidations": 0,
+            "bound_resignatures": 16,
+            "address_bytes": 1024,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 112,
+            "bound_resignatures": 128,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 15,
+            "false_invalidations": 0,
+            "bound_resignatures": 16,
+            "address_bytes": 2040,
+            "max_equality_checks": 8
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 128,
+          "fresh_witness_bytes": 29696,
+          "hashes_per_verification": 8,
+          "changed_row_versions": 16,
+          "dirty_tree_nodes": 71,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 9184
+        }
+      },
+      "all": {
+        "affected": 128,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 128,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 1024,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 2040,
+            "max_equality_checks": 8
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 1,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 128,
+          "fresh_witness_bytes": 29696,
+          "hashes_per_verification": 8,
+          "changed_row_versions": 128,
+          "dirty_tree_nodes": 255,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 9184
+        }
+      }
+    },
+    "256": {
+      "point": {
+        "affected": 1,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 255,
+            "bound_resignatures": 256,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 2048,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 63,
+            "bound_resignatures": 64,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 1,
+            "address_bytes": 4088,
+            "max_equality_checks": 9
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 256,
+          "fresh_witness_bytes": 67584,
+          "hashes_per_verification": 9,
+          "changed_row_versions": 1,
+          "dirty_tree_nodes": 9,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 18400
+        }
+      },
+      "cluster": {
+        "affected": 32,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 224,
+            "bound_resignatures": 256,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 32,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 2048,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 1,
+            "false_invalidations": 32,
+            "bound_resignatures": 64,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 4088,
+            "max_equality_checks": 9
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 256,
+          "fresh_witness_bytes": 67584,
+          "hashes_per_verification": 9,
+          "changed_row_versions": 32,
+          "dirty_tree_nodes": 66,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 18400
+        }
+      },
+      "striped": {
+        "affected": 128,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 128,
+            "bound_resignatures": 256,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 128,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 2048,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 128,
+            "bound_resignatures": 256,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 128,
+            "false_invalidations": 0,
+            "bound_resignatures": 128,
+            "address_bytes": 4088,
+            "max_equality_checks": 9
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 256,
+          "fresh_witness_bytes": 67584,
+          "hashes_per_verification": 9,
+          "changed_row_versions": 128,
+          "dirty_tree_nodes": 383,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 18400
+        }
+      },
+      "uniform": {
+        "affected": 32,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 224,
+            "bound_resignatures": 256,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 32,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 2048,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 224,
+            "bound_resignatures": 256,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 30,
+            "false_invalidations": 0,
+            "bound_resignatures": 32,
+            "address_bytes": 4088,
+            "max_equality_checks": 9
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 2,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 256,
+          "fresh_witness_bytes": 67584,
+          "hashes_per_verification": 9,
+          "changed_row_versions": 32,
+          "dirty_tree_nodes": 140,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 18400
+        }
+      },
+      "all": {
+        "affected": 256,
+        "equality": {
+          "global": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 256,
+            "address_bytes": 8,
+            "max_equality_checks": 1
+          },
+          "endpoint": {
+            "writes": 256,
+            "false_invalidations": 0,
+            "bound_resignatures": 256,
+            "address_bytes": 2048,
+            "max_equality_checks": 1
+          },
+          "four_groups": {
+            "writes": 4,
+            "false_invalidations": 0,
+            "bound_resignatures": 256,
+            "address_bytes": 32,
+            "max_equality_checks": 1
+          },
+          "hierarchy": {
+            "writes": 1,
+            "false_invalidations": 0,
+            "bound_resignatures": 256,
+            "address_bytes": 4088,
+            "max_equality_checks": 9
+          }
+        },
+        "refresh": {
+          "sampled_bound_signatures_per_edit": 1,
+          "intent_only_resignatures": 0,
+          "refreshed_witnesses": 256,
+          "fresh_witness_bytes": 67584,
+          "hashes_per_verification": 9,
+          "changed_row_versions": 256,
+          "dirty_tree_nodes": 511,
+          "snapshot_root_bytes": 32,
+          "server_materialised_bytes": 18400
+        }
+      }
+    }
+  }
+}
