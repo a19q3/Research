@@ -1,0 +1,179 @@
+\section{Which prepared certificates survive an edit?}
+\label{sec:pins}
+
+Consider $n$ unspent outputs with distinct owners. Each owner has prepared
+one spend against the same snapshot. An authority can install a rule on a
+set $S$ of these outputs without spending them. The installation adds one
+obligation to each row in $S$. A certificate for any of those rows now
+omits a required check. For every other row the certified answer is still
+correct. How many of those owners must nevertheless prepare new evidence?
+
+\paragraph{Version checks.}
+Fix the proposals before the authority chooses $S$. Proposal $i$ authenticates
+a complete answer at preparation and records the values at a finite set
+$P_i$ of version addresses. At commit its freshness test is equality at
+\emph{every} recorded address. The edit atomically changes the values at
+$W_S$. There are no other state-dependent freshness tests, proof refreshes
+or intervening edits in this comparison. In a UTXO implementation an address
+can name a policy record and its version can be the current outpoint.
+Replacing that record retires the old reference. We count one version check
+per address and one replacement per changed version. The costs of proving
+the initial answer, authenticating the addresses and storing the rule
+payload are separate.
+
+Write $R_v=\{i:v\in P_i\}$ for the readers of version $v$. The stale set is
+\begin{equation}\label{eq:readers}
+ T_S=\{i:P_i\cap W_S\ne\varnothing\}
+     =\bigcup_{v\in W_S} R_v.
+\end{equation}
+Soundness requires $S\subseteq T_S$. We call $|T_S\setminus S|$ the number
+of \emph{false invalidations}. Each one forces a new certificate for a row
+whose answer has stayed the same. Exact invalidation means $T_S=S$.
+Equation~\eqref{eq:readers} strengthens the trace argument of
+Theorem~\ref{thm:visibility} only because here \emph{any} changed version
+fails the equality test. A discovery algorithm may read a changed word and
+still return the old answer.
+
+\subsection{One version per proposal}
+
+Suppose each proposal records one version. The nonempty reader sets form
+a partition into $g$ groups of sizes $s_1,\ldots,s_g$. Allow the authority
+to install either a private rule on any one endpoint or a common rule on
+all $n$ endpoints.
+
+\begin{proposition}[Cost of a partition]\label{thm:partition}
+A common installation requires at least $g$ replacements. For a uniformly
+chosen private installation, the least possible expected number of false
+invalidations for this partition is
+\[
+ F=\frac{1}{n}\sum_{j=1}^g s_j(s_j-1)
+   =\frac{n}{g}-1+\frac{1}{n}\sum_{j=1}^g(s_j-n/g)^2.
+\]
+At fixed $n,g$ the minimum occurs precisely when group sizes differ by at
+most one. Both costs are attainable together.
+\end{proposition}
+
+\begin{proof}
+Each group must see a change on a common installation. A private installation
+in group $j$ must change its version, invalidating $s_j-1$ other certificates
+with probability $s_j/n$ of hitting that group. Changing just the incident
+groups attains both lower bounds. Expanding the squares gives the identity.
+Moving one member from a group of size $a$ to one of size $b\le a-2$
+decreases $nF$ by $2(a-b-1)$. Repeating this step yields a balanced partition.
+\end{proof}
+
+With 64 endpoints and eight groups, a balanced partition costs seven
+unrelated certificates per private edit. A partition with one group of 57
+and seven singletons costs $57\cdot56/64=49.875$. Both write eight versions
+on a common edit. The factor $s_j/n$ matters because a randomly chosen
+endpoint is more likely to lie in a large group.
+
+\subsection{One replacement per edit}
+
+Allow several versions per proposal. An authority restricted to one
+replacement can serve the private and common rules exactly with $n+1$
+versions. Proposal $i$ checks a private version $v_i$ and a shared version
+$v_*$. A private installation changes $v_i$ alone. A common installation
+changes $v_*$ alone. For $n>1$ both checks are necessary under this write
+budget. The following characterisation explains why.
+
+\begin{theorem}[One replacement]\label{thm:onewrite}
+Let $\mathcal F$ be the family of distinct nonempty scopes available for
+one installation from the snapshot. Under exact invalidation with one
+replacement, the minimum number of version addresses is $|\mathcal F|$,
+and the minimum number of checks at endpoint $i$ is
+$|\{S\in\mathcal F:i\in S\}|$. One construction attains all minima.
+\end{theorem}
+
+\begin{proof}
+The single changed address must have reader set $S$ by
+\eqref{eq:readers}. Different scopes therefore need different addresses,
+and each member of $S$ must check its address. Conversely, assign each scope
+its own address and record it at precisely its members.
+\end{proof}
+
+The same $n$ endpoints can thus require two checks each, or $2^{n-1}$
+checks each if every subset is a possible scope. The deciding quantity is
+the number of distinct future scopes that contain the endpoint. Several
+authorities may use the same scope. Their number alone does not increase
+this minimum.
+
+\subsection{Arbitrary scopes under a write budget}
+
+Suppose a new rule may select any subset of the $n$ endpoints after
+preparation. Let $p$ be the maximum number of version checks per proposal
+and $1\le u\le n$ the maximum number of replacements per installation.
+Allow up to $h$ false invalidations for each installation, $0\le h\le n$.
+For integers $a,b\ge0$ write $V(a,b)=\sum_{j=0}^{\min(a,b)}\binom aj$.
+Let $D_n(m)$ be the sum of the sizes of the $m$ smallest distinct nonempty
+subsets of $[n]$, breaking ties arbitrarily.
+
+\begin{theorem}[Arbitrary installations]\label{thm:arbitrary}
+Let $M$ be the least nonnegative integer satisfying
+\begin{align}
+ V(M,u)\,V(n,h)&\ge 2^n, \label{eq:all}\\
+ (V(M,u)-1)\binom{\min(n,k+h)}{k}&\ge\binom nk
+       \quad (1\le k\le n). \label{eq:layer}
+\end{align}
+Every such scheme has $p\ge\lceil D_n(M)/n\rceil$.
+Exact invalidation is possible with $p=2^{\lceil n/u\rceil-1}$.
+For fixed $u$ and $h=0$ the optimal $p$ is $\Theta_u(2^{n/u})$.
+\end{theorem}
+
+\begin{proof}
+Count the distinct nonempty reader sets and call their number $m$.
+Duplicate sets and addresses with no readers add no possible unions.
+At most $V(m,u)$ different stale sets can occur. For a stale set $T$,
+the true scope is obtained by deleting at most $h$ elements of $T$.
+There are at most $V(n,h)$ choices. This proves \eqref{eq:all} for $m$.
+For a nonempty true scope of size $k$, the stale set must have size at
+most $k+h$ and can cover at most $\binom{\min(n,k+h)}{k}$ such scopes.
+Excluding the empty union gives \eqref{eq:layer}. Thus $m\ge M$.
+Summing checks over all proposals counts each reader incidence once,
+so $np\ge\sum_v |R_v|\ge D_n(M)$.
+
+For the upper bound partition the endpoints into $u$ nearly equal blocks.
+Within each block allocate a version to each nonempty subset, read by
+exactly that subset. Change one version per nonempty intersection of $S$
+with a block. Their union is $S$. In a block of size $b$ each endpoint checks
+$2^{b-1}$ versions. This is the balanced construction for generating sets
+by bounded unions \cite{frein2008,ellis2011}.
+
+For the asymptotic lower bound take $h=0$. Padding a list of at most $u$
+sets with empty sets gives $(m+1)^u\ge 2^n$. Fix $0<\delta<1/2$ so that
+the binary entropy $H_2(\delta)<1/u$. At most $2^{nH_2(\delta)}$ subsets
+have size at most $\delta n$, by summing their probabilities under
+independent inclusion with probability $\delta$. Each such set has
+probability at least $\delta^{\delta n}(1-\delta)^{(1-\delta)n}$.
+Hence all but $o(m)$ distinct reader sets have size at least $\delta n$.
+Summing incidences gives $p\ge\delta(m-o(m))$. The construction supplies
+the other inequality.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/versions.pdf}
+\caption{Version costs for 64 prepared proposals. In panel a the private
+edit is uniform over endpoints. The most uneven partition has $g-1$
+singletons. Panel b allows every scope and uses a logarithmic vertical
+scale. The lower bounds allow zero or at most four false invalidations
+per edit. The block construction achieves exact invalidation.}
+\label{fig:versions}
+\end{figure}
+
+At $n=64$ and $u=4$ the lower bound is 8,349 checks and the block
+construction uses 32,768 (Figure~\ref{fig:versions}). Allowing four false
+invalidations reduces the lower bound to 219. Whether a scheme can realise
+that reduction is a separate optimisation problem. At $u=32$ the bounds for
+exact invalidation meet at two checks.
+
+\paragraph{Scope of the result.}
+The count concerns the version addresses that a prepared certificate must
+cover. A commitment can compress their encoding. A verifier that accepts a
+proof of unchanged membership under a newer commitment, or can ask an
+online authority to refresh a witness, has a different freshness rule.
+Likewise an installation protocol may close an epoch and require everyone
+to prepare again. That policy permits up to $n-1$ false invalidations on a
+private edit. These alternatives change the cost of maintaining usable
+proofs. Equation~\eqref{eq:readers} alone yields no lower bound on their
+proof sizes, execution time or communication.

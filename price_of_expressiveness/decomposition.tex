@@ -1,0 +1,158 @@
+\section{Decomposability and local reasoning}
+\label{sec:decomposition}
+
+Fix a partition of logical resources, an initial state and an atomic action
+boundary. Associate each visible action to one partition block when its
+application effects lie in that block. Observable shared state that a block
+needs must be assigned a representation and an access rule in the comparison.
+
+Write the ambient state space as $S=S_1\times\cdots\times S_n$.
+The invariant selects legal states $I\subseteq S$. For independent
+component invariants we need $I=\prod_i\pi_i(I)$ on the domain being
+tested. The inclusion from left to right always holds. The converse asks
+whether recombining legal coordinates can violate a rule. Even when it
+holds, a transition might read another coordinate to decide whether a
+local update is enabled.
+
+\begin{definition}[Independent evolution]
+A reachable transition system decomposes across the partition if it is
+observation-preserving bisimilar to a product of local systems with independent
+local state. A block-local action changes only that component. At any related
+state, enabledness of such an action depends only on the local component, and
+every enabled local step can be lifted in the presence of all reachable
+neighbours in the product. This definition compares observable behaviour at
+one boundary. A model that observes jointly admitted commits also requires the
+cartesian combination of the independent local transitions to be admissible.
+\end{definition}
+
+\begin{proposition}[Conditions for an independent product]
+\label{thm:product}
+Suppose the initial state is a product and each sequential action belongs
+to one block. Its base check, complete extraction, predicate views and effect
+are local to that block. Suppose global admissibility is the conjunction of
+local admissibility and the shared read-only context is fixed.
+Then the reachable sequential transition system
+is the asynchronous product of the local systems. Two enabled steps in
+different blocks commute. If the host can commit their combined effects
+atomically, it also admits their joint execution.
+\end{proposition}
+
+\begin{proof}
+The enabledness and outcome of each local step depend only on the block
+projection. Lifting that step by holding the other coordinates fixed gives
+exactly the global step. Each global step projects to its local step by the same
+assumptions. Induct on reachability. Two steps in distinct blocks neither
+change the other's enabledness nor overwrite its effects, so either order
+reaches the same product state. The conjunction of checks also accepts their
+combined effect under the stated joint-commit rule.
+\end{proof}
+
+\begin{proposition}[Shared quota obstruction]
+\label{thm:quota}
+Let two blocks hold Boolean claim flags $x$ and $y$, initially $(0,0)$, with
+invariant $x+y\le 1$. Action $a$ sets $x$ from zero to one, and $b$ sets $y$ from
+zero to one, with the invariant enforced on every commit. Under observations
+that retain the actions and flags, the reachable system has no independent
+product respecting the assignment of $a$ and $b$ to distinct blocks.
+\end{proposition}
+
+\begin{proof}
+Both actions are enabled initially. In a local product, executing $a$ leaves
+$b$'s component unchanged, so a subsequent $b$ remains enabled. This produces
+a visible trace $ab$. In the specified system $b$ is disabled after $a$ and
+there is no such trace. Bisimilar systems have the same visible finite traces.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/decomposition.pdf}
+\caption{The flags are shown in the order $xy$. With separate
+unit limits either claim can follow the other. With $x+y\le1$, both $10$
+and $01$ are legal but $11$ is excluded. Crossed lines denote forbidden
+steps.}
+\label{fig:decomposition}
+\end{figure}
+
+\paragraph{Semantic dependency.}
+The two accounts in Figure~\ref{fig:decomposition} share a credit limit on
+the right. The obstruction concerns any implementation that preserves the
+two initial offers, final decisions and invariant. Suppose two isolated
+sites must each grant a sole request without hearing from the other.
+If both receive a request and all messages are delayed, each has its
+solo history up to the grant. Both grant, violating the limit. Thus those
+guarantees cannot all hold during isolation. This argument gives no
+general lower bound on the number of messages.
+
+The same two successor states fail invariant confluence under componentwise
+merge \cite{bailis2015}. The appropriate remedy depends on the accepted
+interface. Consuming a shared quota output coordinates the two proposals at
+one spend. Escrow can allocate separate sub-quotas in advance, enabling local
+spends against each assigned share. At total capacity one, a fixed allocation
+changes who can act at the initial state. Restoring both offers requires a
+transfer, reservation or other protocol that affects the enabledness of one
+side. Session or epoch admission can establish a new resource partition for
+subsequent local actions, with the boundary result conditional on what the
+admission reserves and what that reservation makes unavailable elsewhere.
+
+\begin{proposition}[Conflict introduced by packing]
+\label{thm:packing}
+Suppose two independently mutable logical resources are represented in one
+live output, each separate update must consume and replace that output, and
+the application allows both updates sequentially. Then two separately
+constructed updates from the same snapshot share a consume outpoint and
+cannot both commit unchanged. With one live output per resource and no
+other shared mutable footprint, both spends can commit from that snapshot.
+\end{proposition}
+
+\begin{proof}
+The packed transactions nominate the same unique live input, which can be
+consumed once. The second must be rebuilt against the successor or the two
+updates must be combined in one transaction if admitted. In the split
+representation the spends consume disjoint outpoints and Proposition
+\ref{thm:product} gives independence under the local checks. The two
+representations can still expose the same sequences of logical updates when
+fresh physical identifiers are chosen for each successive action.
+\end{proof}
+
+\paragraph{Representational dependency.}
+Compare the same two actions after changing only the physical layout.
+If both orders remain legal with identical logical effects and a split
+layout restores unchanged commits, the lost concurrency has a concrete
+witness in the original representation. A whole-object lock on two
+independent accounts has the same effect while the lock is held.
+This diagnosis is relative to the commit interface. If physical outpoints
+are themselves observable, changing them may change the contract.
+
+\subsection{The input is live and the certificate is stale}
+\label{sec:certification}
+
+There is a third reason for a failed commit. The second transfer might
+still be legal and its input still live. Its proof of complete discovery
+may refer to a root that the ledger has just replaced.
+
+\begin{proposition}[Scope of certification]
+\label{thm:scope}
+Suppose a prepared transaction binds an immutable certificate to a
+commitment. Commit requires equality with the current commitment.
+Replacing a global commitment by a different value invalidates every
+certificate naming the old value. A certificate for a complete scope
+remains current after an edit that leaves its commitment unchanged.
+Two enabled transactions with disjoint scopes can commit unchanged in
+either order if their effects stay within those scopes, their UTXO
+footprints are disjoint and all other checks depend only on local
+state and fixed context.
+\end{proposition}
+
+\begin{proof}
+A changed commitment fails the equality check. On an unchanged complete
+scope the old proof still verifies and the commitment still matches.
+Disjoint footprints leave the other transaction's inputs and references
+live and its outputs fresh. Its local predicates see the same views in
+either order.
+\end{proof}
+
+A scope must include the information needed to detect a new incident rule.
+Authenticating a list of yesterday's rules and checking that each is still
+live leaves an insertion undetected. An installation must change what a
+verifier at the affected endpoint sees before a conflicting action can
+commit.

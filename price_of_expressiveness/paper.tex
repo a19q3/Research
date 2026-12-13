@@ -1,0 +1,453 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.55cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{placeins}
+\renewcommand{\floatpagefraction}{.82}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\clubpenalty=9000
+\widowpenalty=9000
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{
+  pdftitle={The Price of Expressiveness},
+  pdfauthor={Arthur Zhang},
+  pdfsubject={Semantic Preservation, Structural Complexity and Computational Lower Bounds in Generalised UTXO Systems}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\bits}[1]{\left\lceil\log_2 #1\right\rceil}
+\newcommand{\Ob}{\mathsf{Ob}}
+\newcommand{\Enc}{\mathsf{enc}}
+\newcommand{\Dec}{\mathsf{dec}}
+\newcommand{\supp}{\mathsf{supp}}
+\newcommand{\row}{\mathsf{row}}
+\newcommand{\arr}[1]{\xrightarrow{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\begin{center}
+{\fontsize{23}{28}\selectfont The Price of Expressiveness\par}
+\vspace{6pt}
+{\large Semantic Preservation, Structural Complexity and\\
+Computational Lower Bounds in Generalised UTXO Systems\par}
+\vspace{12pt}
+{\large Arthur Zhang\par}
+\vspace{4pt}
+Research draft \quad 13 December 2026
+\end{center}
+
+\begin{abstract}
+Two UTXO ledgers can admit the same sequences of transfers yet disagree
+on which signed transfers survive a rule change. We study transactions
+that certify a complete list of obligations by recording versions at
+preparation and testing them for equality at commit. If a new rule can
+apply to any subset of $n$ endpoints and can change at most $u$ versions,
+keeping every unaffected certificate valid while invalidating every affected
+one requires $\Theta_u(2^{n/u})$ checks per proposal in the worst case
+for fixed $u$. The proof counts unions of reader sets. We give finite
+bounds when some unnecessary invalidations are allowed and an exact
+trade-off for exact discovery by point probes. Each independently
+editable binding bit skipped by a row query must, if flipped alone,
+change the auxiliary information. In paired CKB
+runs with 16 validation groups, sharing a manifest saves 508,489 Type
+cycles on a split and costs 242,512 extra cycles on a rule attachment.
+\end{abstract}
+
+\section{Introduction}
+
+Four owners have signed transfers of four different outputs. Before any
+transfer commits, an authority attaches a new rule to output $A$. Its
+owner must supply evidence for the new rule. Which of the other three
+owners must sign again?
+
+Suppose each signature covers a certificate listing the rules in force
+when the owner signed. At commit, the ledger compares the versions in the
+certificate with the current ones. A single version for the whole registry
+forces all four owners to sign again. Keeping separate versions for $AB$
+and $CD$ saves two of them. If the authority can issue only private rules
+and rules that apply to everyone, a third design lets all three unaffected
+owners proceed. Each owner signs over a private version and a common one.
+Figure~\ref{fig:scope} shows the three outcomes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/scope.pdf}
+\caption{One private rule is added at $A$. Rows are prepared proposals.
+A dot marks a version checked by that proposal. The shaded column changes.
+$G$ denotes a version shared by all four proposals. In the last design
+only a rule for everyone changes $G$.}
+\label{fig:scope}
+\end{figure}
+
+All three registries can implement the same rule book. An observer who
+sees only the eventual sequence of successful transfers may never see the
+difference. The owner asked to sign twice sees it immediately. The cost of
+a representation therefore depends on which part of a transaction the
+interface promises to preserve.
+
+Now let the authority introduce a rule for $A$ and $C$ together.
+Neither private version alone reaches
+both owners. Changing the common version also reaches $B$ and $D$.
+The authority can change both private versions, or the original
+certificates could have included a version for $AC$. The latter option
+requires anticipating the scope before anyone signs. Section~\ref{sec:pins}
+counts the cost of that anticipation when every subset is possible.
+
+The remedy for a failed transfer helps locate the dependency. An
+unaffected owner in Figure~\ref{fig:scope} can refresh the evidence and
+sign again for the same input. If the input itself has been spent, the
+owner must find a live successor. If a competing claim has exhausted
+a shared quota, even a fresh proposal may be illegal.
+
+The same problem arises before anyone signs. If a new rule can be
+stored outside the output it governs, how does the owner find it?
+Can the ledger dispense with explicit links while preserving complete
+discovery, local verification, cheap edits and independent commits under
+the same trust assumptions? We first fix the observable actions and
+compare three ways to attach rules. We then ask which reads can be
+saved, which edits must become visible elsewhere and which prepared
+transactions those edits disturb.
+
+\section{Generalised UTXO semantics}
+\label{sec:model}
+
+\paragraph{State.}
+Fix sets of output identifiers $U$, logical resource identifiers $R$,
+obligation identifiers $J$ and values $D$. A state is
+$s=(L,H,\rho,\Gamma,c)$, where $L:U\rightharpoonup D$ is the finite live
+output map, $H\subseteq U$ is the finite set of all output identifiers issued
+in the current history, and $\rho$ maps each live logical resource to a set
+of occurrences in $L$. An occurrence specifies an outpoint and a position
+or key within its value. The relation $\rho$ can record split or merged
+occurrences if the application allows them. $\Gamma$ is the finite map of
+live obligation records, and $c$ is authenticated execution context. A
+well-formed state satisfies $\operatorname{dom}L\subseteq H$, all live
+occurrences refer to $L$, and the schema for $\Gamma$ and $\rho$ holds. The
+ledger need only represent $H$ abstractly. A construction using fresh
+identities derived from authorised creation can implement the same condition.
+
+\paragraph{Transaction and commit.}
+A transaction $t=(I,Q,O,\delta,a,w)$ supplies a set of consuming inputs $I$,
+a set of read-only references $Q$, a finite map of new outputs $O$, a proposed
+logical update $\delta$ of $\rho$ and $\Gamma$, an application action $a$ and
+evidence $w$. Resolve $I\cup Q$ against the pre-state. Require
+\[
+ I\cap Q=\varnothing,\qquad I\cup Q\subseteq\operatorname{dom}L,
+ \qquad \operatorname{dom}O\cap H=\varnothing.
+\]
+References bind the values at the commit snapshot. The output transition is
+specified independently of application validation.
+\[
+ L'=(L\restriction (U\setminus I))\cup O,\qquad
+ H'=H\cup\operatorname{dom}O.
+\]
+The candidate constructor applies $\delta$ to obtain $(\rho',\Gamma')$
+and computes the successor context under the common ledger rules. Invalid
+candidates fail without a state change. The rules require well-formed
+successors, authentic resource lineage and the relevant base checks, such
+as authorisation, conservation and current reference versions. A successful
+step changes all components atomically. In particular, a spent outpoint
+cannot be revived by a subsequent creation.
+
+\paragraph{Obligations.}
+A complete source extractor $\Ob(s,t,s')$ gives a finite set of instances
+for an otherwise well-formed candidate. An instance identifies a pinned
+predicate and an authenticated projection of the pre-state, proposed effects
+and relevant context. One instance may group multiple occurrences. Equal
+code at two positions need not identify the same instance, and a single
+instance may require a whole-transaction view. The kernel accepts precisely
+when the structural rules, the common checks and every required predicate
+accept the candidate.
+\[
+ \mathsf{ok}(s,t,s')=\mathsf{base}(s,t,s')\wedge
+ \bigwedge_{o\in\Ob(s,t,s')} v_o\bigl(\mathsf{view}_o(s,t,s')\bigr).
+\]
+Predicates are deterministic, total and free of side effects in this model.
+If errors, resource exhaustion or validation order are observable, those
+outcomes need an explicit extension of the comparison. The source
+extractor specifies mandatory obligations independently of evidence chosen
+by the proposer.
+
+\paragraph{A transfer with a persistent relation.}
+Figure~\ref{fig:ledger} follows two balances through a single transaction.
+The map $\rho$ locates $x$ and $y$ at $u_1$ and $u_2$. After a successful
+transfer, $\rho'$ locates them at $u_5$ and $u_6$. The relation $e\in\Gamma$
+still binds the same logical resources. It requires $|x'-y'|\le K$ and
+reads $K$ from $u_3$. Changing either balance therefore invokes $e$ even
+though $\Gamma'=\Gamma$. Assume authorisation, freshness and all other
+checks hold.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/ledger-model.pdf}
+\caption{An atomic UTXO transition. From the same initial state, transferring
+3 or 6 units from $x$ to $y$ conserves the total. Only 3 satisfies $e$.
+A rejected proposal changes neither the live outputs nor the issuance
+history. The read-only reference $u_3$ and the unrelated output $u_4$
+remain live in both cases.}
+\label{fig:ledger}
+\end{figure}
+
+\paragraph{Structural representations.}
+An object-level representation attaches predicates to output identities.
+A resource-level representation attaches them to logical resources via
+a binary incidence relation $B\subseteq R\times J$. A relation can have
+multiple endpoints, giving a hypergraph with identified hyperedges, and
+carry its own state, predicate and authorisation rules. A persistent edge
+can be live while its endpoints are replaced. Endpoint changes can trigger
+its predicate even when the edge itself is unchanged. Object predicates,
+resource incidences and hyperedges can appear in the same application.
+Each can be explicit in the validation interface or implicit in records
+interpreted by a composed predicate. Attachment granularity, the view of a
+predicate, discovery access and the lifetime of a relation are independent
+structural choices. A cap on one balance is local if its
+validator can read that balance and all changes to it. A cap on the sum of
+balances requires a wider view or a separately maintained allocation of rights.
+
+An obligation record has a stable identity, a version, an effective scope
+and lifecycle rules. Installation introduces it, continuation retains its
+identity, revision advances its authorised version, and retirement closes
+its lifetime. An installation or revision must validate its authority and
+establish the discovery state used by later operations. Removing a rule
+can itself trigger the rule according to its prior-state lifecycle policy.
+
+
+In Figure~\ref{fig:ledger}, a guard on $u_1$ can check the authority to
+spend the output, a predicate on $x$ can follow its balance to $u_5$,
+and $e$ can constrain both balances. These choices compose
+(Figure~\ref{fig:representations}). A rule tied only to $u_1$ ends with
+that output unless creation also checks its transfer to a successor.
+Equivalence therefore depends on the replacement rule and the interface.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/representations.pdf}
+\caption{What carries a rule? $P_1,P_2$ can follow distinct
+outputs or distinct resources within one output. A relation $e$ can bind
+both resources. These are compatible choices of scope. No strict order of
+expressiveness is assumed.}
+\label{fig:representations}
+\end{figure}
+
+\paragraph{Observations and time.}
+An accepted action yields a step $s\arr{a}s'$ with a label chosen at the
+application interface. An observation map can expose logical resource
+identities, amounts, obligation lifecycle events or authorised incidence
+queries. A representation may hide concrete outpoints. Where the interface
+exposes ready-to-commit pairs of transactions or atomic action batches, those
+observations are included separately from sequential traces.
+
+A weak bisimulation requires related states to agree on observations and
+match visible steps in both directions with the same label, allowing finite
+internal paths before and after each matching step. Internal steps match
+finite internal paths to related states. Strong bisimulation matches each step by
+one step with the same label in both directions. If evidence can be withheld, a safety result
+for accepted steps does not by itself guarantee that a valid application
+can obtain the evidence needed to make progress.
+
+\section{Semantic preservation under encoding}
+\label{sec:lowering}
+
+\paragraph{Encoding, abstraction and refinement.}
+Fix the labels, including any rejection the client can distinguish.
+An encoding $E$ chooses a concrete state for each source state. An
+abstraction maps the concrete state back to what the application sees.
+Here a forward simulation from the implementation to the specification
+establishes refinement of visible safety behaviour. It rules out spurious
+successes, yet a system that never commits would pass this one-way test
+if only successes were visible. The reverse obligation protects legal
+actions. Linking independently written components is a separate requirement
+\cite{felleisen1991,gorla2010}. Which distinctions survive abstraction
+depends on the observation language \cite{cousot1977,ranzato2007}.
+
+For a deterministic action $a$, write $T_a$ and $\widehat T_a$ for the
+source and target partial functions. Extend $E$ by $E(\bot)=\bot$,
+where $\bot$ means disabled. On the image of an observation-preserving
+encoding the test is
+\begin{equation}\label{eq:square}
+ E(T_a(s))=\widehat T_a(E(s))\qquad\text{for every reachable $s$ and label $a$.}
+\end{equation}
+Both sides must agree even when the action is disabled. When it succeeds,
+the two routes in Figure~\ref{fig:semantic-preservation} reach exactly the
+same state. Thus the graph of $E$ matches steps both ways. In the transfer
+example the label for 3 must lead to the encoding of the new balances,
+and the label for 6 must be disabled. Distinct rejection reasons, if
+observable, require distinct labels.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/semantic-preservation.pdf}
+\caption{A deterministic step $s'=T_a(s)$. The two
+paths commute with encoding. This says nothing about exchanging the order
+of two different actions.}
+\label{fig:semantic-preservation}
+\end{figure}
+
+Fresh output names may give several concrete successors for one logical
+action. A relation then replaces literal equality. In a strong bisimulation
+each chosen transition of either system has a matching transition of the
+other. For an infinite run, start with related initial states and choose
+one matching successor at each step by dependent choice. This yields one
+jointly related infinite run, in either direction. Fairness requires a
+matching fairness condition. With hidden steps, infinite internal activity
+can also destroy progress unless divergence is controlled.
+
+\begin{definition}[What an encoding preserves]
+Let $\Dec$ be a partial decoder of well-formed target states. Its graph
+relates each reachable representative $z$ to the source state $\Dec(z)$.
+\emph{Behaviour} is preserved when this graph is an observation-preserving
+bisimulation and every initial source state has a representative.
+\emph{Lifecycle} preservation includes the identities and labels of all
+installations, revisions and retirements in the observations.
+
+For compatible components $X,Y$, write $X\oplus Y$ for linking and
+$\simeq$ for equivalence under the chosen observations. A translation
+$\Enc$ preserves \emph{composition} over the allowed extensions if
+\[
+ \Enc(X\oplus Y)\simeq\Enc(X)\oplus\Enc(Y).
+\]
+An action preserves \emph{locality} when discovery and validation require
+only the authenticated projection to its declared scope and fixed public
+context. A translation preserves \emph{independent commit} if each
+independently admissible pair has target transactions prepared separately
+from the same snapshot that commit unchanged in either order with the
+prescribed effects.
+\end{definition}
+
+\begin{theorem}[Exact implementation by a dispatcher]
+\label{thm:dispatch}
+Suppose the source extractor returns finite sets and the following
+conditions hold on the reachable states.
+\begin{enumerate}
+  \item Each initial source state has a well-formed representative. The
+  target observation of any representative $z$ equals the source observation
+  of $\Dec(z)$. Every mutation of the protected state, including creation
+  and retirement, passes through the dispatcher or an equivalent guard.
+  \item Each target candidate that passes the structural checks decodes
+  to a source candidate with the same label and corresponding successor.
+  The dispatcher checks the source base conditions and exactly the
+  extracted obligations, using the same views and predicate meanings.
+  Acceptance requires all these checks and a well-formed successor.
+  \item From each representative, every accepted source action has a
+  structurally admissible target candidate with that action and decoded
+  successor. Its evidence is obtainable, it meets all host limits and its
+  successor is well formed. No additional target veto applies.
+\end{enumerate}
+
+Then the decoder graph is a strong bisimulation for the stated observations.
+If lifecycle events are included in the labels and the dispatcher enforces
+their transition rules, they are preserved along every finite execution.
+\end{theorem}
+
+\begin{proof}
+Relate a target state to its decoded source state. Their observations agree by
+representation. For a source step, use the admissible realisation, which has
+the same base verdict and rule instances with the same views. All checks
+succeed, and successor correspondence relates the results. For a target step,
+decode its action. Exact extraction and the base verdict imply each source
+check succeeds, and the successor again satisfies the relation. These two
+arguments apply at every related pair. Induction on trace length proves the
+lifecycle assertion.
+\end{proof}
+
+Two failures occur at opposite ends of the proof. A validator
+that sees only an input carrying the dispatcher cannot stop an unguarded
+output creation that impersonates a protected object. A correct checker
+can also reject a legal source action when its proof exceeds a host limit.
+
+One construction uses a canonical manifest that binds the deployment
+namespace, logical resource and validator identities, and the active
+constraint state. It validates the proposal using both the authenticated
+predecessor and the proposed successor. At creation it checks each new
+rule and the origin of the logical identity. At replacement it checks
+every obligation implicated by the old or new state. The policy of a
+retiring rule therefore executes on the transition that removes it.
+Simply validating the successor's attachments would allow the removal
+proposal to omit that check.
+
+\paragraph{Constructions and boundary cases.}
+A finite object predicate set can be represented as one composed predicate
+with a manifest of the logical predicate identities and enough state to
+reconstruct each view. A resource-level binding can be represented in the
+same form by carrying stable resource identities and a lossless incidence
+encoding. Flattening to the union of attached predicates preserves a
+consumer that sees only that union. An interface with incidence observations
+or future rule activations can require more information
+(Section~\ref{sec:bounds}).
+
+A persistent relation can be encoded in a separately consumed output or an
+authenticated registry. The encoding must reveal the complete set of
+applicable incidences, including those whose relation records are absent
+from the proposal. A membership opening authenticates a submitted record.
+Completeness requires the incidence state itself, a certified exact range
+or adjacency opening, or a capability that commits the complete set. Suppose
+identical evidence could be presented with and without one live relation,
+and that relation changes the verdict for the proposed action. A deterministic
+verifier cannot accept exactly the valid proposals under both states. This
+also applies when an omitted record should prevent a resource retirement.
+
+\paragraph{Independent extensions.}
+A sufficient composition condition is that namespaces are disjoint, each
+extension's extractor and validator views are invariant under changes in the
+other components, and both implementations combine the components by union
+with the same atomic base checks. Then the union of two decoded states is the
+decoding of their linked target, and every step depends on the same component
+checks in either construction. New cross-component validators invalidate this
+argument unless their discovery and view are part of the extension interface.
+A shared physical write can also invalidate preservation of independent
+commit, even when composition of sequential behaviours succeeds.
+
+\FloatBarrier
+\input{decomposition.tex}
+\input{bounds.tex}
+\input{structural_complexity.tex}
+\input{certificates.tex}
+\FloatBarrier
+\input{execution.tex}
+\input{portability.tex}
+\input{evaluation.tex}
+\FloatBarrier
+\input{related_work.tex}
+
+\section{Conclusion}
+
+Return to the four owners. A rule for $A$ and $C$ can change two private
+versions. With only one write, exact invalidation requires a version read
+by $A$ and $C$ alone. Admitting every scope thus requires reserving
+$2^n-1$ addresses before the first installation.
+
+Before signing, each free bit skipped by a point query forces an auxiliary
+refresh on the corresponding edit. Known prices tell us which bits to copy.
+Can authenticated rows or proofs preserve locality, independent commits
+and cheap updates under the same trust assumptions?
+
+The answer for one write depends on the permitted scopes. Each endpoint
+checks one version per incident scope. For arbitrary scopes and several
+writes a gap remains between the covering bound and the construction.
+Cycle counts alone cannot tell us who can supply a fresh proof at commit
+or what that service costs.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}
+\setlength{\parskip}{0pt}
+
+\interlinepenalty=10000
+\input{additional_references.tex}
+\end{thebibliography}
+\endgroup
+\end{document}

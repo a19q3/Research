@@ -1,0 +1,202 @@
+\section{Formal verification and experiments}
+\label{sec:evaluation}
+
+\subsection{What the checker establishes}
+
+The general transition library checks that~\eqref{eq:square}, with a
+distinguished disabled outcome and agreement of observations, gives a
+strong bisimulation on the encoding graph. It checks infinite run
+matching in both directions for a supplied strong bisimulation, using
+classical choice. It also checks the all-true conjunction argument and
+the implication that a single unread edit changing the answer forces
+a refresh. The count in~\eqref{eq:refresh} and the weighted optimum in
+Proposition~\ref{thm:choice} are paper proofs.
+
+The formal development checks the live-map rules for retirement, a second
+consume and disjoint replacement. It checks the decoder graph for deterministic
+steps, indistinguishability of identical views, a decision-tree leaf bound,
+the unread-bit argument and the trace intersection in
+Theorem~\ref{thm:visibility}. The product and quota lemmas concern the local
+step and the two-flag example. The machine-checked certificate lemmas establish
+\eqref{eq:readers}, the equivalence with an exact cover of the incidence
+relation, the single-write reader condition, the impossibility
+of using one address per proposal for the private and universal edits with
+one write, and correctness of the two-address construction. The cardinality
+and asymptotic arguments, the optimisation over partitions and the reduction
+to dynamic queries are proofs on paper.
+
+The finite evaluator checks the consequences in Table~\ref{tab:checks}.
+It uses a reference extractor and a dispatcher that reconstructs the plan
+from a manifest. Both paths call the same predicates. The lifecycle test
+takes two resource values in $\{0,1,2\}$, two labelled validators and one
+optional relation bounding the sum. Of 4,224 proposals, 1,148 succeed.
+Deleting one required instance from a successful plan produces 1,576
+rejection tests. The evaluator models an authenticated value by its exact
+contents and version. It performs no cryptographic operations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exhaustive checks. Each count uses the unit in its row.}
+\label{tab:checks}
+\begin{tabularx}{\linewidth}{@{}r l Y@{}}
+\toprule
+Count & Unit & Property checked \\
+\midrule
+4,060 & Binding matrices & Rank and inverse agree for $n\le4$, $m\le3$.\\
+61,440 & Row queries & Three free rows, four validators and five advice widths attain the bound.\\
+6,144 & Advice, row and edit & Each unprobed flip changes the auxiliary bit.\\
+704 & Layout, row and edit & All 11 layouts with at most two copies in four positions.\\
+54 & Ownership transfers & Both layouts preserve the owner and rule on rejection.\\
+4,224 & Action--state pairs & Both paths agree on plans and verdicts after the common candidate checks.\\
+78 & Group layouts & An edge edit meets the write bound for all group capacities up to 12 endpoints.\\
+1,092 & Edit--proposal pairs & A scoped version survives every edit outside its scope.\\
+271 & Integer partitions & The balanced partition minimises false invalidations through $n=12$.\\
+32,906 & Reader families & Exhaustion through $n=4$ tests both counts in Theorem~\ref{thm:arbitrary}, including overlapping sets.\\
+18,434 & Scope--budget pairs & The block construction invalidates exactly the intended set through $n=10$.\\
+32,768 & Join snapshots & Direct evaluation and a bitset implementation agree on the Boolean guard.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Finite tests of the discovery bounds.}
+For a free row of three bits, the evaluator enumerates all $2^8=256$
+one-bit advice functions. For each advice value it constructs a decision
+tree of minimum worst-case depth by trying each informative first probe
+recursively. It tests all eight rows and three single flips. The weighted
+example separately enumerates 11 layouts, 16 rows and four flips, obtaining
+the minima 7 and 12. These are exact operation counts in the stated model.
+
+For an ownership transfer the evaluator varies the current owner, signer
+and recipient over three principals and toggles a persistent rule barring
+one recipient. The owner must sign and the recipient must differ from the
+owner. Inline and separately referenced rules give the same successor
+owner and rule in all 54 cases, including 10 approvals. These tests model
+signer identity directly.
+
+\subsection{What changes when a manifest is shared?}
+
+The CKB conformance test runs each fungible asset operation with two
+encodings of the same logical validation groups. It checks the script
+identities and cell positions against the expected groups and compares
+each verdict with a reference predicate. Both encodings accept the same
+45 cases and reject the same 33.\footnote{The accompanying files
+\texttt{fungible-conformance.json} and
+\texttt{fungible-vector-conformance.json} record the individual cases.
+The former also gives the executable hashes.}
+
+The 13 dual-asset cases illustrate why the value domain matters. One
+policy allows a zero quantity beside a positive quantity. The standalone
+CKB validator used here requires a positive quantity for each asset.
+The policies agree in 11 cases. In one of the remaining two a zero
+component is retained, and in the other an input contains a zero component.
+Changing how the manifest groups scripts cannot reconcile those predicates.
+Theorem~\ref{thm:dispatch} requires a common domain.
+
+\paragraph{Paired charges.}
+We subtract the inline charge from the shared charge for the same CKB
+transaction. Both meters cover the resolved Type group and exclude Lock
+execution. An inline cell carries its script definitions and state together.
+A shared cell names a definition by hash and keeps the instance state locally.
+Cells with identical definitions can reuse a single copy. The width comparison
+retains 41 accepted cases whose requested and actual group counts agree.
+Each of the four excluded issuance cases instantiates just one group.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/cycles.pdf}
+\caption{CKB Type cycles, shared minus inline. Negative values favour sharing.
+Panel a divides by the inline charge for the same case. Retain keeps a
+mandatory cap, first tested at two groups. Panel b takes a weighted average
+of the raw differences for split and attach. Only the endpoints of each
+line are fixture measurements.}
+\label{fig:cycles}
+\end{figure}
+
+At 16 groups, sharing costs fewer cycles in six of eight cases. In the two exceptions,
+attaching and removing an optional cap, the full list of cap scripts occurs
+on only one cell. Retaining a mandatory cap places that list on two cells.
+The split places it on one input and two outputs. At eight groups, sharing
+already saves cycles on the split and still costs extra on retention
+(Figure~\ref{fig:cycles}a). Reuse is a plausible explanation. The cases
+also differ in cell count and predicate work, so isolating the effect of
+reuse requires varying the number of repeated definitions within one
+action.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paired Type cycles for the two actions used in Figure~\ref{fig:cycles}b.
+The signs differ within each width.}
+\label{tab:fungible}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Groups & Action & Inline & Shared & Shared $-$ inline \\
+\midrule
+8 & Attach & 2,462,137 & 2,588,132 & $+125{,}995$ \\
+8 & Split  & 3,588,608 & 3,535,220 & $-53{,}388$ \\
+16 & Attach & 5,890,818 & 6,133,330 & $+242{,}512$ \\
+16 & Split & 10,187,394 & 9,678,905 & $-508{,}489$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Suppose one encoding serves both actions in Table~\ref{tab:fungible}.
+If a fraction $f$ of transactions are splits and the rest are attachments,
+the mean change in cycles at each width is
+\[
+ \Delta_8(f)=125{,}995-179{,}383f,\qquad
+ \Delta_{16}(f)=242{,}512-751{,}001f.
+\]
+The break-even shares are $70.2\%$ at eight groups and $32.3\%$ at sixteen.
+For an even mix, inline costs less at eight and sharing costs less at
+sixteen. These thresholds cover Type execution alone. Publishing definitions
+and transferring witnesses carry additional costs.
+
+\subsection{Further experiments}
+\label{sec:design}
+
+A follow-up experiment can vary the number of cells that share a
+definition and match logical group membership and authorised effects
+between encodings at each setting. Forcing a fresh decode on every
+reference provides a control for decoder caching. The quantities of interest are bytes read, hash checks,
+definition decodes and charged cycles. If decode counts stay constant as
+reuse changes, the repeated-decoding explanation loses force.
+
+Table~\ref{tab:workloads} proposes six matched comparisons. For a two-leg
+payment the timed interval ends when both legs have a durable decision.
+Stopping one clock at that decision and the other when a participant can
+query an index would include indexing delay on just one side. A channel
+update and its eventual settlement likewise expose distinct commit
+boundaries and require separate measurements.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Proposed comparisons. Each pair must first agree on visible approvals,
+rejections, obligations and final logical state.}
+\label{tab:workloads}
+\begin{tabularx}{\linewidth}{@{}p{.215\linewidth}Y Y@{}}
+\toprule
+Workload & Controlled change & Discriminating observation \\
+\midrule
+Rule lifecycle & Install, revise and retire the same rule in a manifest and a maintained index. &
+Charge index construction and edits. A missing retirement check must fail.\\
+Independent transfers & Pack or split outputs, then admit a batch with the same signatures. &
+Count proposals reused unchanged and the longest chain of rebuilds.\\
+Persistent eligibility & Change an unrelated edge under a shared root or a scoped certificate. &
+Count false invalidations and the bytes needed to refresh each proof.\\
+Atomic settlement & Vary the views supplied to two legs of the same all-or-nothing payment. &
+Measure proof work and messages through the same durable decision.\\
+Shared quota & Compare one reserve with preallocated rights under the same initial offers. &
+Count allocation and rebalancing rounds. Record any lost initial offer.\\
+Open composition & Introduce rules on selected subsets after proposals are signed. &
+Vary the permitted scopes and compare version reads, edits and false invalidations.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a fixed action trace the index may pay for itself only after several
+queries. A cold run charges its construction, a warm run charges each
+maintenance operation, and both charge proof reissue to the edit that
+caused it. Network runs require the same authorities, data availability,
+cryptography, fault assumptions and definition of confirmed state.
+The measurements include message bytes, rounds and tail latency to that
+state. The fixture results above cover none of these network costs.

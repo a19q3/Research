@@ -1,0 +1,61 @@
+\input{preamble.tex}
+\begin{document}
+\begin{center}
+{\fontsize{24}{32}\selectfont\bfseries 表达力的代价\par}
+\vspace{5pt}
+{\fontsize{14}{20}\selectfont 广义 UTXO 系统中的语义保持、结构复杂性与计算下界\par}
+\vspace{10pt}
+{\large Arthur Zhang\par}
+\vspace{3pt}
+{\small 研究稿（中文版）\quad 2026 年 12 月 13 日}
+\end{center}
+
+\begin{abstract}
+两种 UTXO 账本可能允许完全相同的转账序列，却在规则变更后对哪些已签名交易仍可提交给出不同答案。本文研究的交易在准备阶段记录版本，提交时逐项核对，以此确认验证义务清单依然完整。设新规则可以作用于 $n$ 个端点的任意子集，每次至多改写 $u$ 个版本。若要求所有受影响的证书失效，同时保留每一份未受影响的证书，则对固定的 $u$，每笔提案的最坏核对次数最少为 $\Theta_u(2^{n/u})$。证明的关键在于计算版本读取者集合能组成多少种不同的并集。本文还给出允许部分证书误失效时的有限规模界，并刻画精确发现的代价。在逐点探测模型中，若查询跳过某行中可独立变化的绑定比特，单独翻转其中任意一位都必须改变辅助信息。在含 16 个验证组的 CKB 配对测试中，共享清单使一笔拆分交易少用 508,489 个 Type 脚本执行周期，却使一笔附加规则的交易多用 242,512 个周期。
+\end{abstract}
+
+\section{引言}
+
+四位所有者各自签好了一笔转账，分别花费四个不同的输出。还没等任何一笔交易提交，获授权的机构就给输出 $A$ 加了一条规则。$A$ 的所有者需要为新规则补充证明。另外三人中，谁得重新签名？
+
+假设每份签名都覆盖一份证书，列出签名时生效的规则。交易提交时，账本把证书记录的版本与当前版本逐项比对。如果整个登记表共用一个版本，四人都得重签。若 $AB$ 和 $CD$ 分组记录版本，就有两人无需重签。若机构只能发布针对单个端点或全体端点的规则，还有第三种做法。每位所有者签名时同时确认一个独立版本和一个共享版本，三位未受影响的所有者都能照常提交。图~\ref{fig:scope} 展示了这三种结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/scope.pdf}
+\caption{仅为 $A$ 新增一条规则。每行代表一笔已准备好的提案，圆点标出该提案要核对的版本，底色标出发生变更的列。$G$ 是四笔提案共享的版本。最右侧方案中，只有面向全体端点的规则才会改变 $G$。}
+\label{fig:scope}
+\end{figure}
+
+三种登记表都能实现同一套规则。只看最终成功转账序列的观察者，也许永远察觉不到区别。被要求再签一次名的所有者却立刻就知道了。衡量一种表示方式的代价，首先得弄清接口承诺保留交易的哪些性质。
+
+现在允许机构发布一条同时适用于 $A$ 和 $C$ 的规则。只改其中一个独立版本无法同时触及两位所有者，改共享版本又会波及 $B$ 和 $D$。机构可以同时改写两个独立版本，也可以让最初的证书就包含一个专供 $AC$ 使用的版本。后一种做法要求在任何人签名前就预见这种作用范围。第~\ref{sec:pins} 节计算了所有子集都可能成为作用范围时，预先做这种准备的代价。
+
+转账失败后如何补救，可以帮助我们辨别依赖来自哪里。图~\ref{fig:scope} 中，未受影响的所有者可以更新证明，就原来的输入重新签名。若输入本身已被花费，所有者就得找到仍可用的后继输出。若另一笔申请已经用尽共享额度，即使重新构造提案，原来的操作也可能不再合法。
+
+签名前也有一个同样实际的问题。若新规则可以存放在它所约束的输出之外，所有者如何找到它？在信任假设不变的条件下，能否省去显式关联，同时维持完整发现、局部验证、低成本更新和独立提交？本文先固定可观察的动作，比较三种绑定规则的方式，再追问哪些读取可以省去，哪些变更必须在别处留下可见的痕迹，以及哪些已签名的交易会因此受到影响。
+
+\input{semantics.tex}
+\FloatBarrier
+\input{decomposition.tex}
+\input{bounds.tex}
+\input{dynamic.tex}
+\input{certificates.tex}
+\FloatBarrier
+\input{execution.tex}
+\input{transfer.tex}
+\input{evaluation.tex}
+\FloatBarrier
+\input{related.tex}
+\clearpage
+\input{conclusion.tex}
+\begingroup
+\renewcommand{\baselinestretch}{1.0}\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\interlinepenalty=10000
+\input{additional_references.tex}
+\end{thebibliography}
+\endgroup
+\end{document}

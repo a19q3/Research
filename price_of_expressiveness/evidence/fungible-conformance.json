@@ -1,0 +1,717 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "case": "issue",
+      "ckb_inline_cycles": 314972,
+      "ckb_shared_cycles": 330776,
+      "groups": 1,
+      "native_cycles": 1939275,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "attach",
+      "ckb_inline_cycles": 327694,
+      "ckb_shared_cycles": 343537,
+      "groups": 1,
+      "native_cycles": 1939417,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "split",
+      "ckb_inline_cycles": 351447,
+      "ckb_shared_cycles": 367681,
+      "groups": 1,
+      "native_cycles": 1942338,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "merge-at-cap",
+      "ckb_inline_cycles": 339425,
+      "ckb_shared_cycles": 355466,
+      "groups": 1,
+      "native_cycles": 1940860,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "merge-over-cap",
+      "ckb_inline_cycles": 339425,
+      "ckb_shared_cycles": 355466,
+      "groups": 1,
+      "native_cycles": 1940860,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "remove-optional-cap",
+      "ckb_inline_cycles": 326128,
+      "ckb_shared_cycles": 341971,
+      "groups": 1,
+      "native_cycles": 1939389,
+      "requested_width": 1
+    },
+    {
+      "accepted": false,
+      "case": "inflate-without-issuer",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 1
+    },
+    {
+      "accepted": false,
+      "case": "burn-input-only-group",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 1
+    },
+    {
+      "accepted": false,
+      "case": "zero-amount",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 1
+    },
+    {
+      "accepted": false,
+      "case": "wrong-state-width",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 1
+    },
+    {
+      "accepted": false,
+      "case": "overflow-output-total",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "split-one",
+      "ckb_inline_cycles": 339427,
+      "ckb_shared_cycles": 355467,
+      "groups": 1,
+      "native_cycles": 1940896,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "split-interior",
+      "ckb_inline_cycles": 339427,
+      "ckb_shared_cycles": 355467,
+      "groups": 1,
+      "native_cycles": 1940896,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "split-cap-minus-one",
+      "ckb_inline_cycles": 339427,
+      "ckb_shared_cycles": 355467,
+      "groups": 1,
+      "native_cycles": 1940896,
+      "requested_width": 1
+    },
+    {
+      "accepted": true,
+      "case": "issue",
+      "ckb_inline_cycles": 314972,
+      "ckb_shared_cycles": 330776,
+      "groups": 1,
+      "native_cycles": 1939275,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "attach",
+      "ckb_inline_cycles": 578462,
+      "ckb_shared_cycles": 614594,
+      "groups": 2,
+      "native_cycles": 1953821,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "split",
+      "ckb_inline_cycles": 648910,
+      "ckb_shared_cycles": 683266,
+      "groups": 2,
+      "native_cycles": 1960703,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "merge-at-cap",
+      "ckb_inline_cycles": 636384,
+      "ckb_shared_cycles": 661335,
+      "groups": 2,
+      "native_cycles": 1959203,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "merge-over-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "remove-optional-cap",
+      "ckb_inline_cycles": 576810,
+      "ckb_shared_cycles": 612461,
+      "groups": 2,
+      "native_cycles": 1953771,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "keep-bound-cap",
+      "ckb_inline_cycles": 655152,
+      "ckb_shared_cycles": 681967,
+      "groups": 2,
+      "native_cycles": 1964821,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "remove-bound-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "inflate-without-issuer",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "burn-input-only-group",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "zero-amount",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "wrong-state-width",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 2,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": false,
+      "case": "overflow-output-total",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "split-one",
+      "ckb_inline_cycles": 636385,
+      "ckb_shared_cycles": 661339,
+      "groups": 2,
+      "native_cycles": 1959261,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "split-interior",
+      "ckb_inline_cycles": 636385,
+      "ckb_shared_cycles": 661339,
+      "groups": 2,
+      "native_cycles": 1959261,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "split-cap-minus-one",
+      "ckb_inline_cycles": 636385,
+      "ckb_shared_cycles": 661339,
+      "groups": 2,
+      "native_cycles": 1959261,
+      "requested_width": 2
+    },
+    {
+      "accepted": true,
+      "case": "issue",
+      "ckb_inline_cycles": 314972,
+      "ckb_shared_cycles": 330776,
+      "groups": 1,
+      "native_cycles": 1939275,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "attach",
+      "ckb_inline_cycles": 1136991,
+      "ckb_shared_cycles": 1200976,
+      "groups": 4,
+      "native_cycles": 1982627,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "split",
+      "ckb_inline_cycles": 1420739,
+      "ckb_shared_cycles": 1448587,
+      "groups": 4,
+      "native_cycles": 1997432,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "merge-at-cap",
+      "ckb_inline_cycles": 1406757,
+      "ckb_shared_cycles": 1425478,
+      "groups": 4,
+      "native_cycles": 1995889,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "merge-over-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "remove-optional-cap",
+      "ckb_inline_cycles": 1134934,
+      "ckb_shared_cycles": 1198627,
+      "groups": 4,
+      "native_cycles": 1982535,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "keep-bound-cap",
+      "ckb_inline_cycles": 1341508,
+      "ckb_shared_cycles": 1376322,
+      "groups": 4,
+      "native_cycles": 1997615,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "remove-bound-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "inflate-without-issuer",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "burn-input-only-group",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "zero-amount",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "wrong-state-width",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 4,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": false,
+      "case": "overflow-output-total",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "split-one",
+      "ckb_inline_cycles": 1406762,
+      "ckb_shared_cycles": 1425493,
+      "groups": 4,
+      "native_cycles": 1995990,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "split-interior",
+      "ckb_inline_cycles": 1406762,
+      "ckb_shared_cycles": 1425493,
+      "groups": 4,
+      "native_cycles": 1995990,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "split-cap-minus-one",
+      "ckb_inline_cycles": 1406762,
+      "ckb_shared_cycles": 1425493,
+      "groups": 4,
+      "native_cycles": 1995990,
+      "requested_width": 4
+    },
+    {
+      "accepted": true,
+      "case": "issue",
+      "ckb_inline_cycles": 314972,
+      "ckb_shared_cycles": 330776,
+      "groups": 1,
+      "native_cycles": 1939275,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "attach",
+      "ckb_inline_cycles": 2462137,
+      "ckb_shared_cycles": 2588132,
+      "groups": 8,
+      "native_cycles": 2040240,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "split",
+      "ckb_inline_cycles": 3588608,
+      "ckb_shared_cycles": 3535220,
+      "groups": 8,
+      "native_cycles": 2070890,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "merge-at-cap",
+      "ckb_inline_cycles": 3574998,
+      "ckb_shared_cycles": 3506969,
+      "groups": 8,
+      "native_cycles": 2069262,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "merge-over-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "remove-optional-cap",
+      "ckb_inline_cycles": 2459219,
+      "ckb_shared_cycles": 2585541,
+      "groups": 8,
+      "native_cycles": 2040063,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "keep-bound-cap",
+      "ckb_inline_cycles": 3119916,
+      "ckb_shared_cycles": 3136126,
+      "groups": 8,
+      "native_cycles": 2063204,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "remove-bound-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "inflate-without-issuer",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "burn-input-only-group",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "zero-amount",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "wrong-state-width",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 8,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": false,
+      "case": "overflow-output-total",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "split-one",
+      "ckb_inline_cycles": 3575034,
+      "ckb_shared_cycles": 3507006,
+      "groups": 8,
+      "native_cycles": 2069448,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "split-interior",
+      "ckb_inline_cycles": 3575034,
+      "ckb_shared_cycles": 3507006,
+      "groups": 8,
+      "native_cycles": 2069448,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "split-cap-minus-one",
+      "ckb_inline_cycles": 3575034,
+      "ckb_shared_cycles": 3507006,
+      "groups": 8,
+      "native_cycles": 2069448,
+      "requested_width": 8
+    },
+    {
+      "accepted": true,
+      "case": "issue",
+      "ckb_inline_cycles": 311964,
+      "ckb_shared_cycles": 327768,
+      "groups": 1,
+      "native_cycles": 1939275,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "attach",
+      "ckb_inline_cycles": 5890818,
+      "ckb_shared_cycles": 6133330,
+      "groups": 16,
+      "native_cycles": 2155466,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "split",
+      "ckb_inline_cycles": 10187394,
+      "ckb_shared_cycles": 9678905,
+      "groups": 16,
+      "native_cycles": 2217806,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "merge-at-cap",
+      "ckb_inline_cycles": 10172480,
+      "ckb_shared_cycles": 9646470,
+      "groups": 16,
+      "native_cycles": 2216008,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "merge-over-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "remove-optional-cap",
+      "ckb_inline_cycles": 5893733,
+      "ckb_shared_cycles": 6136728,
+      "groups": 16,
+      "native_cycles": 2155119,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "keep-bound-cap",
+      "ckb_inline_cycles": 8194042,
+      "ckb_shared_cycles": 8041297,
+      "groups": 16,
+      "native_cycles": 2194382,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "remove-bound-cap",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "inflate-without-issuer",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "burn-input-only-group",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "zero-amount",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "wrong-state-width",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 16,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": false,
+      "case": "overflow-output-total",
+      "ckb_inline_cycles": null,
+      "ckb_shared_cycles": null,
+      "groups": 1,
+      "native_cycles": null,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "split-one",
+      "ckb_inline_cycles": 10172676,
+      "ckb_shared_cycles": 9646668,
+      "groups": 16,
+      "native_cycles": 2216364,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "split-interior",
+      "ckb_inline_cycles": 10172676,
+      "ckb_shared_cycles": 9646668,
+      "groups": 16,
+      "native_cycles": 2216364,
+      "requested_width": 16
+    },
+    {
+      "accepted": true,
+      "case": "split-cap-minus-one",
+      "ckb_inline_cycles": 10172676,
+      "ckb_shared_cycles": 9646668,
+      "groups": 16,
+      "native_cycles": 2216364,
+      "requested_width": 16
+    }
+  ],
+  "ckb_type_cycle_limit": 100000000,
+  "guest_hashes": [
+    "ce465fd07fa0dd6d356a55abf639325e298b5d0159465c84aada97e73284f697",
+    "3dddc47a60d688febe506c59ba71d95a16b5378c6c83eaaee4862e685d3c9503",
+    "89970880bc04f4abbeb7d99beba481017ee7eabe7678c19fa276fa5ef6762a11"
+  ],
+  "native_cycle_limit": 100000000,
+  "native_guest_hashes": [
+    "4b9d9eb3c2d115b631c1abd38bf69b926a246a0878c9749454144f54365f7969",
+    "e9b668e0ada34673f85884d8e6bc1cfac0ca67f4dc88a567d93eea33b78a7096"
+  ]
+}

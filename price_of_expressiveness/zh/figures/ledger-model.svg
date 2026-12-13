@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="688" viewBox="0 0 1200 688" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">广义 UTXO 账本的一次原子状态转移</title>
+  <desc id="desc">从 x 向 y 转移 3 个单位，花费 u1 和 u2，创建 u5 和 u6。持久关系 e 从只读引用 u3 取得上限 K。u4 未被访问。若改为转移 6 个单位，则违反约束，整个账本状态保持不变。</desc>
+  <defs>
+    <style>text{font-family:"DejaVu Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif} .math{font-family:"DejaVu Serif","Times New Roman",serif}</style>
+  </defs>
+  <rect width="1200" height="688" fill="white"/>
+<g id="states">
+<text  x="201" y="40" font-size="31" fill="#162F40" font-weight="700" text-anchor="middle">交易前  L</text>
+<text  x="201" y="82" font-size="25" fill="#A54317" font-weight="700" text-anchor="middle">花费输入  I = {u₁, u₂}</text>
+<text  x="600" y="40" font-size="31" fill="#162F40" font-weight="700" text-anchor="middle">转账  x → y</text>
+<text  x="600" y="82" font-size="25" fill="#162F40" font-weight="700" text-anchor="middle">转移数量  3</text>
+<text  x="999" y="40" font-size="31" fill="#162F40" font-weight="700" text-anchor="middle">提交后  L′</text>
+<text  x="999" y="82" font-size="25" fill="#006953" font-weight="700" text-anchor="middle">新建输出  dom O = {u₅, u₆}</text>
+</g>
+<g id="before">
+<rect x="79" y="118" width="244" height="74" rx="4" fill="#FFF1E9" stroke="#A54317" stroke-width="2"/>
+<text  x="121" y="165" font-size="30" fill="#A54317" font-weight="700" text-anchor="middle">u₁</text>
+<path d="M164 133 L164 177"  fill="none" stroke-linejoin="round" stroke="#A54317" stroke-width="1.6"/>
+<text class="math" x="243" y="165" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">x = 7</text>
+<rect x="79" y="222" width="244" height="74" rx="4" fill="#FFF1E9" stroke="#A54317" stroke-width="2"/>
+<text  x="121" y="269" font-size="30" fill="#A54317" font-weight="700" text-anchor="middle">u₂</text>
+<path d="M164 237 L164 281"  fill="none" stroke-linejoin="round" stroke="#A54317" stroke-width="1.6"/>
+<text class="math" x="243" y="269" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">y = 3</text>
+<rect x="79" y="332" width="244" height="74" rx="4" fill="#ECF3FA" stroke="#235D96" stroke-width="2"/>
+<text  x="121" y="379" font-size="30" fill="#235D96" font-weight="700" text-anchor="middle">u₃</text>
+<path d="M164 347 L164 391"  fill="none" stroke-linejoin="round" stroke="#235D96" stroke-width="1.6"/>
+<text class="math" x="243" y="379" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">K = 4</text>
+<rect x="79" y="433" width="244" height="74" rx="4" fill="#F3F5F6" stroke="#526571" stroke-width="2"/>
+<text  x="121" y="480" font-size="30" fill="#526571" font-weight="700" text-anchor="middle">u₄</text>
+<path d="M164 448 L164 492"  fill="none" stroke-linejoin="round" stroke="#526571" stroke-width="1.6"/>
+<text class="math" x="243" y="480" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">z = 2</text>
+</g>
+<g id="after">
+<rect x="877" y="118" width="244" height="74" rx="4" fill="#E8F5EF" stroke="#006953" stroke-width="2"/>
+<text  x="919" y="165" font-size="30" fill="#006953" font-weight="700" text-anchor="middle">u₅</text>
+<path d="M962 133 L962 177"  fill="none" stroke-linejoin="round" stroke="#006953" stroke-width="1.6"/>
+<text class="math" x="1041" y="165" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">x = 4</text>
+<rect x="877" y="222" width="244" height="74" rx="4" fill="#E8F5EF" stroke="#006953" stroke-width="2"/>
+<text  x="919" y="269" font-size="30" fill="#006953" font-weight="700" text-anchor="middle">u₆</text>
+<path d="M962 237 L962 281"  fill="none" stroke-linejoin="round" stroke="#006953" stroke-width="1.6"/>
+<text class="math" x="1041" y="269" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">y = 6</text>
+<rect x="877" y="332" width="244" height="74" rx="4" fill="#ECF3FA" stroke="#235D96" stroke-width="2"/>
+<text  x="919" y="379" font-size="30" fill="#235D96" font-weight="700" text-anchor="middle">u₃</text>
+<path d="M962 347 L962 391"  fill="none" stroke-linejoin="round" stroke="#235D96" stroke-width="1.6"/>
+<text class="math" x="1041" y="379" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">K = 4</text>
+<rect x="877" y="433" width="244" height="74" rx="4" fill="#F3F5F6" stroke="#526571" stroke-width="2"/>
+<text  x="919" y="480" font-size="30" fill="#526571" font-weight="700" text-anchor="middle">u₄</text>
+<path d="M962 448 L962 492"  fill="none" stroke-linejoin="round" stroke="#526571" stroke-width="1.6"/>
+<text class="math" x="1041" y="480" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">z = 2</text>
+</g>
+<g id="relation-e">
+<path d="M78 155 H32 V259 H78"  fill="none" stroke-linejoin="round" stroke="#162F40" stroke-width="3"/>
+<circle cx="78" cy="155" r="5.5" fill="#162F40"/>
+<circle cx="78" cy="259" r="5.5" fill="#162F40"/>
+<circle cx="32" cy="207" r="23" fill="#162F40"/>
+<text class="math" x="32" y="216" font-size="29" fill="white" font-weight="400" text-anchor="middle">e</text>
+<path d="M1122 155 H1168 V259 H1122"  fill="none" stroke-linejoin="round" stroke="#162F40" stroke-width="3"/>
+<circle cx="1122" cy="155" r="5.5" fill="#162F40"/>
+<circle cx="1122" cy="259" r="5.5" fill="#162F40"/>
+<circle cx="1168" cy="207" r="23" fill="#162F40"/>
+<text class="math" x="1168" y="216" font-size="29" fill="white" font-weight="400" text-anchor="middle">e</text>
+</g>
+<g id="checks">
+<rect x="406" y="107" width="388" height="200" rx="6" fill="#FAFCFD" stroke="#162F40" stroke-width="2.6"/>
+<text  x="600" y="145" font-size="24" fill="#415969" font-weight="700" text-anchor="middle">数量守恒</text>
+<text class="math" x="600" y="183" font-size="31" fill="#162F40" font-weight="400" text-anchor="middle">7 + 3 = 4 + 6</text>
+<path d="M426 205 L774 205"  fill="none" stroke-linejoin="round" stroke="#B7C6CE" stroke-width="1.75"/>
+<text  x="600" y="239" font-size="25" fill="#162F40" font-weight="700" text-anchor="middle">关系 e    |x′ − y′| ≤ K</text>
+<text class="math" x="600" y="280" font-size="30" fill="#006953" font-weight="700" text-anchor="middle">|4 − 6| = 2 ≤ 4</text>
+<path d="M323 155 L393 155"  fill="none" stroke-linejoin="round" stroke="#A54317" stroke-width="3.6"/>
+<path d="M405 155 l-16 -9 v18 Z" fill="#A54317"/>
+<path d="M794 155 L864 155"  fill="none" stroke-linejoin="round" stroke="#006953" stroke-width="3.6"/>
+<path d="M876 155 l-16 -9 v18 Z" fill="#006953"/>
+<path d="M323 259 L393 259"  fill="none" stroke-linejoin="round" stroke="#A54317" stroke-width="3.6"/>
+<path d="M405 259 l-16 -9 v18 Z" fill="#A54317"/>
+<path d="M794 259 L864 259"  fill="none" stroke-linejoin="round" stroke="#006953" stroke-width="3.6"/>
+<path d="M876 259 l-16 -9 v18 Z" fill="#006953"/>
+</g>
+<g id="read-only-and-untouched">
+<path d="M323 369 L877 369" stroke-dasharray="11 7" fill="none" stroke-linejoin="round" stroke="#235D96" stroke-width="2.6"/>
+<path d="M600 369 L600 319" stroke-dasharray="7 4" fill="none" stroke-linejoin="round" stroke="#235D96" stroke-width="2.8"/>
+<circle cx="600" cy="369" r="5" fill="#235D96"/>
+<path d="M600 308 l-9 16 h18 Z" fill="#235D96"/>
+<text  x="600" y="404" font-size="25" fill="#235D96" font-weight="700" text-anchor="middle">只读引用    Q = {u₃}</text>
+<path d="M323 470 L877 470" stroke-dasharray="4 7" fill="none" stroke-linejoin="round" stroke="#8396A0" stroke-width="2.2"/>
+<rect x="478" y="444" width="244" height="52" rx="4" fill="white" stroke="none" stroke-width="2"/>
+<text  x="600" y="479" font-size="25" fill="#415969" font-weight="400" text-anchor="middle">未访问</text>
+</g>
+<g id="lifecycle">
+<path d="M5 534 L1195 534"  fill="none" stroke-linejoin="round" stroke="#162F40" stroke-width="2"/>
+<text  x="20" y="573" font-size="24" fill="#162F40" font-weight="700" text-anchor="start">持久关系</text>
+<text  x="308" y="573" font-size="25" fill="#162F40" font-weight="400" text-anchor="start">e 仍关联 x 和 y，逻辑标识不变。</text>
+<text class="math" x="1178" y="573" font-size="26" fill="#162F40" font-weight="400" text-anchor="end">Γ′ = Γ</text>
+<text  x="20" y="621" font-size="24" fill="#006953" font-weight="700" text-anchor="start">转移 3  ·  提交</text>
+<text  x="308" y="621" font-size="25" fill="#162F40" font-weight="400" text-anchor="start">注销 u₁、u₂，新建 u₅、u₆。</text>
+<text  x="1178" y="621" font-size="26" fill="#006953" font-weight="400" text-anchor="end">H′ = H ∪ {u₅, u₆}</text>
+<text  x="20" y="669" font-size="24" fill="#A54317" font-weight="700" text-anchor="start">转移 6  ·  拒绝</text>
+<text  x="308" y="669" font-size="25" fill="#162F40" font-weight="400" text-anchor="start">|1 − 9| = 8 &gt; 4，原输出均未被花费。</text>
+<text  x="1178" y="669" font-size="25" fill="#A54317" font-weight="400" text-anchor="end">状态保持为 s</text>
+</g>
+</svg>

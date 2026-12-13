@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="325" viewBox="0 0 1200 325" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">两项独立申请与共享额度</title>
+<desc id="desc">独立额度下两种顺序都能到达 11。共用一个单位的额度时，第二项申请不能执行。</desc>
+<style>text{font-family:"DejaVu Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="1200" height="325" fill="white"/>
+<path d="M600 9 L600 311" stroke="#c3d0d7" stroke-width="2"/>
+<text x="300" y="36" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">各自拥有额度</text>
+<text x="300" y="311" text-anchor="middle" font-size="29" font-weight="400" fill="#006e68">两种次序都成功</text>
+<path d="M300 86 L214.005 131.63" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(214.005 131.63) rotate(152.04903097210985)" fill="#006e68"/>
+<text x="201.51" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">a</text>
+<path d="M153 164 L242.67 211.58" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(242.67 211.58) rotate(27.950969027890192)" fill="#006e68"/>
+<text x="194.16000000000003" y="242" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">b</text>
+<rect x="95.5" y="137.0" width="115" height="54" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="153" y="174.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">10</text>
+<path d="M300 86 L385.995 131.63" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(385.995 131.63) rotate(27.950969027890178)" fill="#006e68"/>
+<text x="398.49" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">b</text>
+<path d="M447 164 L357.33 211.58" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(357.33 211.58) rotate(152.04903097210982)" fill="#006e68"/>
+<text x="405.84" y="242" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">a</text>
+<rect x="389.5" y="137.0" width="115" height="54" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="447" y="174.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">01</text>
+<rect x="242.5" y="59.0" width="115" height="54" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="300" y="96.54" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">00</text>
+<rect x="242.5" y="215.0" width="115" height="54" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="300" y="252.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">11</text>
+<text x="900" y="36" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">共享额度</text>
+<text x="900" y="311" text-anchor="middle" font-size="29" font-weight="400" fill="#a34413">第二项申请失败</text>
+<path d="M900 86 L814.005 131.63" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(814.005 131.63) rotate(152.04903097210985)" fill="#006e68"/>
+<text x="801.51" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">a</text>
+<path d="M753 164 L845.61 213.14" stroke="#a34413" stroke-width="4" stroke-dasharray="11 9"/>
+<path d="M807.68 188 L827.68 208" stroke="#a34413" stroke-width="4"/>
+<path d="M827.68 188 L807.68 208" stroke="#a34413" stroke-width="4"/>
+<rect x="695.5" y="137.0" width="115" height="54" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="753" y="174.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">10</text>
+<path d="M900 86 L985.995 131.63" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(985.995 131.63) rotate(27.950969027890178)" fill="#006e68"/>
+<text x="998.49" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="#006e68">b</text>
+<path d="M1047 164 L954.39 213.14" stroke="#a34413" stroke-width="4" stroke-dasharray="11 9"/>
+<path d="M972.32 188 L992.32 208" stroke="#a34413" stroke-width="4"/>
+<path d="M992.32 188 L972.32 208" stroke="#a34413" stroke-width="4"/>
+<rect x="989.5" y="137.0" width="115" height="54" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="1047" y="174.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">01</text>
+<rect x="842.5" y="59.0" width="115" height="54" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="900" y="96.54" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">00</text>
+<rect x="842.5" y="215.0" width="115" height="54" rx="10" fill="#fff2e6" stroke="#a34413" stroke-width="3"/>
+<text x="900" y="252.54" text-anchor="middle" font-size="31" font-weight="700" fill="#a34413">11</text>
+</svg>

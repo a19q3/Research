@@ -1,0 +1,68 @@
+\section{Representation and execution}
+\label{sec:execution}
+
+An optimiser may reorder independent jobs, change where fields reside,
+or maintain the result of a query. As in loop transformations and query
+planning, the first test is whether the change preserves the required
+observations. Let $\mathcal E$ contain implementations satisfying the
+chosen access, trust and host limits. Fix the action boundary, the
+workload $\mathcal W$ and a nonnegative objective $\Phi$ on the measured
+costs. For a finite menu of feasible choices the problem is
+\begin{equation}\label{eq:opt}
+ \min_{E\in\mathcal E}\ \Phi(C(E,\mathcal W))
+ \quad\text{subject to}\quad
+ \mathcal M\simeq E(\mathcal M).
+\end{equation}
+Here $\mathcal M$ denotes the application and $\simeq$ the required
+behavioural equivalence. Any promises of independent commit, local
+verification and composition are additional feasibility tests. Without
+prices, compare the Pareto frontier. A layout is dominated if another
+feasible layout is no worse in every coordinate and strictly better in at least one.
+
+\subsection{Which bindings should be cached?}
+
+Take the raw bits and auxiliary string of Proposition~\ref{thm:refresh}.
+Fix public, nonnegative weights $\lambda_i$ for the worst-case probe
+budget $k_i$ of row $i$ and $\mu_{ij}$ for a refresh on the possible
+edit $(i,j)$. At a snapshot let $h_{ij}$ indicate whether that single
+edit changes the auxiliary string under the chosen update algorithm.
+The objective prices a worst-case query guarantee and the possible
+one-step refreshes. It excludes the base write and reads of the auxiliary
+string. We take $0\le k_i\le m$ since scanning an entire row needs $m$
+probes. All choices must support every matrix in the family.
+
+\begin{proposition}[Optimal choice under a bit budget]\label{thm:choice}
+With at most $b$ auxiliary bits the minimum, uniformly over snapshots, of
+\[
+ L=\sum_i\lambda_i k_i+\sum_{i,j}\mu_{ij}h_{ij}
+\]
+is $m\sum_i\lambda_i$ minus the sum of the $b$ largest positive differences
+$\lambda_i-\mu_{ij}$, taking all positive differences if fewer exist. Copying precisely the corresponding
+entries attains it. The construction fixes its positions using only the public weights.
+\end{proposition}
+
+\begin{proof}
+For any algorithm put $t_i=m-k_i$. Theorem~\ref{thm:probes} gives
+$\sum_i t_i\le b$. By~\eqref{eq:refresh}, at least $t_i$ edits in row $i$
+trigger a refresh at every snapshot. Even the cheapest such edits cost
+the sum of the $t_i$ smallest weights in the row. The saving on probes
+is $\lambda_i t_i$. Thus the total saving cannot exceed the indicated
+sum. Copying the selected entries saves one probe per entry in its row
+and changes the string exactly on the selected edits.
+\end{proof}
+
+With one free row, four rules, $b=2$ and edit weights $(1,3,5,7)$,
+the best choice for $\lambda_1=2$ copies only the first bit. Its cost is
+$2\cdot3+1=7$. For $\lambda_1=4$ the first two bits give
+$4\cdot2+1+3=12$. Even for one row, using every available bit can be
+suboptimal. Section~\ref{sec:evaluation} tests these choices and gives a
+separate comparison using measured execution cycles.
+
+\paragraph{Changing layouts during execution.}
+A change of layout must preserve the decoded state at cutover. If pending
+certificates are observable, it must also preserve which of them remain
+usable. Include rebuilding, authenticating and publishing the new view
+in a switching cost $K$ in the same units as the objective. For a known
+phase of $H$ repetitions saving $\delta$ each, one switch pays for itself
+only if $H\delta>K$ for a strict gain. The best online policy with unknown
+future scopes, delayed proof refresh and varying workload remains open.

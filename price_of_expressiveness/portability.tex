@@ -1,0 +1,39 @@
+\FloatBarrier
+\section{Transfer beyond UTXO}
+\label{sec:portability}
+
+The decoder argument uses matching transitions and observations. It applies
+to a replicated state machine when clients observe atomic committed actions.
+If one replica exposes the debit before another exposes the credit, the
+intermediate state can distinguish a two-step implementation of a payment
+from its atomic specification. A comparison that hides the debit then
+changes what a client can see.
+
+The information bound applies to any finite family with the same public
+projection. A database view can therefore have the same recovery cost as
+a ledger manifest. The probe bound additionally requires the same access
+interface. A maintained adjacency index, a materialised join or a remote
+service returning a complete row changes what a single request can learn.
+
+The quota obstruction survives in object stores, relational transactions
+and distributed machines whenever a successful action is final at the
+chosen boundary. A system may accept both requests as tentative and later
+abort one. It cannot report both final successes under the original cap.
+Eventual merge requires its own semantics of success and reconciliation
+\cite{bailis2015,whittaker2018}.
+
+Packing has a narrower premise. A versioned object or database row with
+whole-record compare-and-replace behaves like a single consumed output.
+Now keep two counters in that same object and admit blind atomic field
+increments. The updates $x\gets x+1$ and $y\gets y+1$ can both proceed
+from the original snapshot and give the same final object in either
+order. A resource-oriented type system can forbid copying the value in
+both implementations. Its linearity does not determine the unit of commit.
+
+Finally, the version bounds require frozen reader sets and an equality
+test at commit. A database can implement these with versions on predicate
+ranges. A distributed implementation also needs the versions and rule
+insertions to become visible atomically. An insertion visible at one store
+while the old version still passes at another violates the premise. The
+single-ledger argument does not price the coordination needed to prevent
+that execution.

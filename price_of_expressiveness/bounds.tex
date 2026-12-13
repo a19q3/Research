@@ -1,0 +1,186 @@
+\section{The computational cost of representation}
+\label{sec:bounds}
+
+For a fixed workload $\mathcal W$ and implementation $E$, record
+\begin{equation}\label{eq:cost}
+ C(E,\mathcal W)=(C_s,C_d,C_v,C_c,W,D).
+\end{equation}
+$C_s$ counts peak persistent bits, including indices. $C_d$ records
+discovery probes and identifiers emitted. $C_v$ separates predicate
+evaluations, proof generation and proof verification. $C_c$ records
+bytes exchanged and coordination rounds. $W$ is total work and $D$ the
+length of a longest dependency path, in the same work units. Break down
+each applicable entry by initial construction, maintenance, queries and
+commit, including retries. For example, a cached row saves probes but
+costs storage and may require rewriting after an edit. The vector reports
+several views of the same computation. Summing the entries would count
+some operations twice.
+
+\subsection{Execution boundaries and parallelism}
+For a directed acyclic graph (DAG) of unit jobs with total work $W$, critical path $D$ and
+$p$ identical processors, a greedy schedule satisfies
+\[
+ \max(W/p,D)\le T_p\le\lceil W/p\rceil+D.
+\]
+Each full round consumes $p$ jobs and each non-full round shortens the
+remaining critical path \cite{brent1974}. The ratio $W/D$ measures the
+parallelism available in a nonempty DAG. The choice of jobs matters.
+Network waits, finality and retries require their own costs and dependencies.
+
+Of $k$ independent logical updates from a snapshot, all $\binom{k}{2}$
+pairs commute. With separate outputs they also commit unchanged.
+The evaluator finds 1, 28 and 496 such pairs at $k=2,8,32$. Packing them
+into one output reduces these counts to zero. With one update per spend,
+the successive replacements form a chain of length $k$. A batch can
+collapse that chain into a single spend if all parties authorise the
+combined action. It then exposes a different unit of commitment.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/execution.pdf}
+\caption{Five logical updates, with one unit job per successful
+replacement. Arrows mark required predecessors in a chosen serial order.
+The split case has no edges. Rebuilding proposals, proof work and network
+delay are outside this illustration.}
+\label{fig:execution}
+\end{figure}
+
+Figure~\ref{fig:execution} keeps the application trace fixed while
+changing the dependencies exposed to the scheduler. The two layouts
+match sequentially if physical identifiers are hidden and proposals can be rebuilt.
+Only the split layout meets an interface promising all five unchanged
+commits. Thus a change in the interface can exclude the apparently
+cheaper implementation before costs are compared.
+
+\subsection{Exact recovery from a coarser interface}
+For $n$ labelled resources and $m$ labelled validators, allowing every
+binary incidence gives $2^{nm}$ matrices. Distinguishing all of them
+without other information requires $nm$ fixed-width bits, attained by
+the matrix itself. This counts information regardless of layout.
+If the interface already reveals which validators occur, how many
+\emph{additional} bits remain necessary?
+
+Fix $n\ge 1$ labelled resources and a finite labelled predicate universe. Write
+$B_{ij}=1$ when resource $i$ is bound to validator $j$. A flattened object-level view
+retains $\supp(B)=\{j:\exists i\ B_{ij}=1\}$. Unchanged identities, payloads
+and code used by the decoder are treated as fixed public information.
+For example,
+\[
+  B=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+  B'=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+give the same support and the same column counts. A question as simple
+as which validator must approve the first resource distinguishes them.
+
+\begin{theorem}[Conditional recovery cost]
+\label{thm:fiber}
+For a fixed support $S$ of size $m$ and arbitrary nonempty columns on $S$, an
+exact deterministic decoder for $B$ requires and can achieve
+\[
+  b_{\min}=\bits{(2^n-1)^m}=\left\lceil m\log_2(2^n-1)\right\rceil
+\]
+additional fixed-width bits in the worst case. If labelled column weights
+$c_j$ are also retained, the corresponding optimum on that weight fibre is
+$\bits{\prod_{j\in S}\binom{n}{c_j}}$.
+\end{theorem}
+
+\begin{proof}
+For every $j\in S$, the column may be any nonempty subset of the $n$ resources,
+independently of the other columns. Columns outside $S$ are zero. A fixed
+auxiliary string can decode to at most one matrix on the fibre, so its number
+of possible values must cover the fibre cardinality. Rank the nonzero bitmasks
+in a fixed order and encode the tuple as a mixed-radix integer to attain the
+bound. With known weights, order the $c_j$-subsets for each column instead.
+\end{proof}
+
+The bound charges instance-dependent data wherever it is available to the
+decoder. A per-instance validator, a commitment plus opening, an index and a
+registry are all possible channels. The result is about information available
+for exact recovery, with no implication that each transaction must transmit
+all those bits or that an optimal ranking is efficient to decode. Variable
+length formats need an explicit framing convention. Any length or framing
+signal used to choose between codewords is additional information.
+
+An observation may distinguish fewer matrices. For any family $F$ with a
+fixed coarse representation and equivalence $\equiv$ on $F$, exact recovery
+of the equivalence class costs $\bits{|F/{\equiv}|}$ fixed-width bits. Apply
+the same counting argument to classes. If all incidence queries are observable,
+any two distinct matrices differ on a query. If only the union of validators is
+observable and future transitions never distinguish bindings, the quotient on
+a support fibre has one class. Equality of present observations alone is
+insufficient for this second conclusion. For example, two bindings can admit
+the same writes while a policy is inert and diverge after an authorised policy
+revision that makes the bound resource determine the verdict.
+
+Column sums illustrate why the discrete count matters. Over the reals the
+map $B\mapsto\mathbf 1_n^{\mathsf T} B$ has kernel dimension $(n-1)m$.
+Over binary matrices a column of weight $n$ is uniquely determined,
+whereas one of weight one has $n$ possible locations. Both lie under the
+same linear map. The cost of recovery depends on the actual fibre.
+
+\subsection{Advice and point probes}
+Suppose exact discovery for a queried resource $i$ must emit
+$\row_i(B)=\{j:B_{ij}=1\}$. The only state-dependent inputs are a fixed-width
+$b$-bit advice string and answers to adaptive queries of the form
+$(u,j)\mapsto B_{uj}$. The algorithm may query any row. Identities and the fixed
+support are free. Each query has one bit of response. The algorithm must
+terminate and be correct on all matrices in the family. These assumptions
+describe a point-access encoding and allow arbitrary preprocessing into the
+charged advice field.
+
+\begin{theorem}[Discovery trade-off]
+\label{thm:probes}
+For the full support fibre of Theorem~\ref{thm:fiber}, a deterministic exact
+algorithm with at most $k$ probes per row query satisfies
+\[
+  b + nk \;\ge\; \left\lceil m\log_2(2^n-1)\right\rceil.
+\]
+For a family in which one public anchor row is all ones and the other $q=n-1$
+rows are free, worst-case budgets $k_i$ for the free rows satisfy
+$b+\sum_{i=1}^q k_i\ge qm$. With zero advice, every invocation on a free row
+reads all its $m$ entries. The common-budget inequality $b+qk\ge qm$ is
+attained at $b=qt$, $k=m-t$ for each integer $0\le t\le m$.
+For $q>0$, this gives the exact optimum
+$k=\max\{0,m-\lfloor b/q\rfloor\}$ for a budget of up to $b$ advice bits.
+\end{theorem}
+
+\begin{proof}
+Fix an advice value and run all row queries in a fixed order, with the same
+advice. The combined computation is a binary decision tree of depth at most
+$nk$, with at most $2^{nk}$ leaves. The vector of row answers identifies the
+whole matrix, so a leaf identifies at most one admissible matrix. Taking the
+union over the at most $2^b$ advice values bounds the fibre by $2^{b+nk}$.
+With the anchor, query only the $q$ free rows and use the $2^{qm}$ matrices
+as the fibre. For the zero-advice statement, if a free-row invocation never
+reads an entry of that row, flip that entry while keeping all queried answers
+fixed. The transcript, including its stopping point, stays the same and the
+correct output changes. For tightness, store the first $t$ bits of each free
+row and probe its remaining $m-t$ bits. The anchor is already public.
+\end{proof}
+
+An authenticated adjacency interface that supplies a row header and its $d_i$
+validator identities provides output-sensitive enumeration in $O(d_i+1)$
+logical accesses, when each listed identity and header is a unit and exactness
+is supplied by the interface. This changes the access model. It may require
+updating the index, verifying an opening, and transferring the whole row.
+A bit-parallel or word-access decoder also changes the bound's units. If each
+probe returns at most $w$ bits, the decision tree argument replaces the probe
+terms by $w$ times the corresponding counts.
+
+For instance, take three free rows and 128 validators. Even a row that
+happens to contain a single binding needs 128 probes with no advice, since
+the next unexamined bit might be another binding. Storing 192 advice bits
+lets the algorithm read 64 bits per row. An index with a trusted row
+length can return one header and one identifier. The last comparison
+depends on who maintains and authenticates that length.
+
+\subsection{Checking a known set of obligations}
+Even a complete list leaves a different decision problem. Suppose
+$d$ listed predicates return independently variable bits, an exact
+deterministic verifier can learn a verdict only by querying that predicate,
+and acceptance is their conjunction. On an accepting input it must query
+all $d$. Otherwise flipping an unread verdict leaves the transcript
+unchanged and makes acceptance wrong. Direct evaluation attains the
+bound. Shared subexpressions, a maintained aggregate or a proof of the
+conjunction can change this interface. The bound counts predicate
+queries, with no implication of $d$ serial rounds.

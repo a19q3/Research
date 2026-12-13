@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="235" viewBox="0 0 1200 235" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">五项独立更新</title>
+<desc id="desc">共用输出的五次替换形成一条链。分开花费五个输出时没有依赖边。</desc>
+<style>text{font-family:"DejaVu Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="1200" height="235" fill="white"/>
+<text x="14" y="70" text-anchor="start" font-size="32" font-weight="700" fill="#455e76">合并存放</text>
+<rect x="192.5" y="25.0" width="95" height="68" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="240" y="69.88" text-anchor="middle" font-size="32" font-weight="700" fill="#455e76">T₁</text>
+<path d="M289 59 L344 59" stroke="#455e76" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(344 59) rotate(0.0)" fill="#455e76"/>
+<rect x="346.5" y="25.0" width="95" height="68" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="394" y="69.88" text-anchor="middle" font-size="32" font-weight="700" fill="#455e76">T₂</text>
+<path d="M443 59 L498 59" stroke="#455e76" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(498 59) rotate(0.0)" fill="#455e76"/>
+<rect x="500.5" y="25.0" width="95" height="68" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="548" y="69.88" text-anchor="middle" font-size="32" font-weight="700" fill="#455e76">T₃</text>
+<path d="M597 59 L652 59" stroke="#455e76" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(652 59) rotate(0.0)" fill="#455e76"/>
+<rect x="654.5" y="25.0" width="95" height="68" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="702" y="69.88" text-anchor="middle" font-size="32" font-weight="700" fill="#455e76">T₄</text>
+<path d="M751 59 L806 59" stroke="#455e76" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(806 59) rotate(0.0)" fill="#455e76"/>
+<rect x="808.5" y="25.0" width="95" height="68" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="856" y="69.88" text-anchor="middle" font-size="32" font-weight="700" fill="#455e76">T₅</text>
+<text x="942" y="69" text-anchor="start" font-size="30" font-weight="700" fill="#455e76">W = 5,  D = 5</text>
+<text x="14" y="187" text-anchor="start" font-size="32" font-weight="700" fill="#006e68">分开存放</text>
+<rect x="192.5" y="142.0" width="95" height="68" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="240" y="186.88" text-anchor="middle" font-size="32" font-weight="700" fill="#006e68">T₁</text>
+<rect x="346.5" y="142.0" width="95" height="68" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="394" y="186.88" text-anchor="middle" font-size="32" font-weight="700" fill="#006e68">T₂</text>
+<rect x="500.5" y="142.0" width="95" height="68" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="548" y="186.88" text-anchor="middle" font-size="32" font-weight="700" fill="#006e68">T₃</text>
+<rect x="654.5" y="142.0" width="95" height="68" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="702" y="186.88" text-anchor="middle" font-size="32" font-weight="700" fill="#006e68">T₄</text>
+<rect x="808.5" y="142.0" width="95" height="68" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="856" y="186.88" text-anchor="middle" font-size="32" font-weight="700" fill="#006e68">T₅</text>
+<text x="942" y="186" text-anchor="start" font-size="30" font-weight="700" fill="#006e68">W = 5,  D = 1</text>
+<path d="M12 117 L1187 117" stroke="#c3d0d7" stroke-width="2"/>
+</svg>

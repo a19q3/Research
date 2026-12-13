@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Three ways to attach a rule</title>
+<desc id="desc">An output can carry a predicate. Resources within one output can have separate predicates. A single rule can bind both resources.</desc>
+<style>text{font-family:"DejaVu Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="1200" height="286" fill="white"/>
+<path d="M400 10 L400 266" stroke="#c3d0d7" stroke-width="2"/>
+<path d="M800 10 L800 266" stroke="#c3d0d7" stroke-width="2"/>
+<text x="200" y="37" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">Object</text>
+<text x="200" y="266" text-anchor="middle" font-size="28" font-weight="400" fill="#162f40">One rule per output</text>
+<text x="600" y="37" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">Resource</text>
+<text x="600" y="266" text-anchor="middle" font-size="28" font-weight="400" fill="#162f40">One output, two rules</text>
+<text x="1000" y="37" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">Relation</text>
+<text x="1000" y="266" text-anchor="middle" font-size="28" font-weight="400" fill="#162f40">One rule, two endpoints</text>
+<rect x="433.5" y="55.0" width="165" height="170" rx="10" fill="white" stroke="#006e68" stroke-width="3"/>
+<text x="458" y="151" text-anchor="middle" font-size="30" font-weight="400" fill="#006e68">u</text>
+<path d="M160 98 L274 98" stroke="#455e76" stroke-width="4"/>
+<rect x="48.5" y="67.0" width="119" height="62" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="108" y="108.54" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">u₁</text>
+<circle cx="294" cy="98" r="35" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="294" y="108" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">P₁</text>
+<path d="M552 98 L690 98" stroke="#006e68" stroke-width="4"/>
+<rect x="487.0" y="68.0" width="90" height="60" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="532" y="108.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">x</text>
+<circle cx="703" cy="98" r="35" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="703" y="108" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">P₁</text>
+<path d="M922 98 L1073 140" stroke="#63409d" stroke-width="4"/>
+<circle cx="903" cy="98" r="35" fill="#f3effb" stroke="#63409d" stroke-width="3"/>
+<text x="903" y="108" text-anchor="middle" font-size="31" font-weight="700" fill="#63409d">x</text>
+<path d="M160 182 L274 182" stroke="#455e76" stroke-width="4"/>
+<rect x="48.5" y="151.0" width="119" height="62" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="108" y="192.54" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">u₂</text>
+<circle cx="294" cy="182" r="35" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="294" y="192" text-anchor="middle" font-size="31" font-weight="700" fill="#455e76">P₂</text>
+<path d="M552 182 L690 182" stroke="#006e68" stroke-width="4"/>
+<rect x="487.0" y="152.0" width="90" height="60" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="532" y="192.54" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">y</text>
+<circle cx="703" cy="182" r="35" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="703" y="192" text-anchor="middle" font-size="31" font-weight="700" fill="#006e68">P₂</text>
+<path d="M922 182 L1073 140" stroke="#63409d" stroke-width="4"/>
+<circle cx="903" cy="182" r="35" fill="#f3effb" stroke="#63409d" stroke-width="3"/>
+<text x="903" y="192" text-anchor="middle" font-size="31" font-weight="700" fill="#63409d">y</text>
+<rect x="1025.0" y="103.5" width="130" height="73" rx="10" fill="#f3effb" stroke="#63409d" stroke-width="3"/>
+<text x="1090" y="150.54" text-anchor="middle" font-size="31" font-weight="700" fill="#63409d">e</text>
+</svg>

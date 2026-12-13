@@ -1,0 +1,170 @@
+\section{Related work}
+\label{sec:related}
+
+\subsection{What must a translation preserve?}
+
+If an application may replace its entire validator whenever a new rule
+arrives, a universal interpreter is an easy answer to an expressiveness
+question. It tells us little about whether a second author can add a rule
+without rewriting the first author's component. Felleisen's criterion for
+eliminating a language construct restricts what the translation may do to
+the surrounding program \cite{felleisen1991}. Gorla separates
+compositionality and name invariance from operational correspondence,
+divergence reflection and success in process calculi \cite{gorla2010}.
+The equation for linking in Section~\ref{sec:lowering} plays the first
+role. The dispatcher proof addresses step correspondence. A separate
+argument about ownership and allowed views is needed for linking.
+
+Peters, Nestmann and Goltz exhibit encodings whose synchronisation
+structure matters to distributability \cite{peters2013}. Peters surveys
+how the choice of encoding criteria changes such separations
+\cite{peters2019}. The packed output is a particularly small instance of
+the distinction. Both actions remain expressible. Preparing them
+independently exhausts the same right to consume an output.
+
+The choice of observations also determines the cost of hiding state.
+Cousot and Cousot derive sound approximations of program fixpoints over
+ordered domains \cite{cousot1977}. Ranzato and Tapparo relate strong
+preservation of a specified temporal language to completeness of an
+abstraction \cite{ranzato2007}. In the binding example, a language with
+only present support queries cannot distinguish a swap of two bindings.
+Allowing a revision followed by a write may separate the same states.
+The fibre count in Section~\ref{sec:bounds} charges the distinctions the
+chosen interface retains.
+
+\subsection{Physical data independence and the unit of commit}
+
+Date and Hopewell vary storage under a fixed third-normal-form view
+\cite{date1971}. Lukassen and Vossen study independence relative to
+transactions in the universal relation model, where allowed updates
+determine which schema regions can evolve separately \cite{lukassen1991}.
+The ledger introduces one further observation. A user may already hold a
+signed transaction naming a particular physical version.
+
+Chakravarty et al. give a machine-checked proof of weak bisimulation between a
+constraint-emitting machine and its EUTXO implementation
+\cite{eutxo2020}. Their multi-asset ledger admits bundles of tokens and
+explicit monetary policies \cite{eutxoma2020}. The dispatcher lemma uses
+the same operational proof method. A persistent incident rule poses an
+extra question when its record lies outside the spending transaction.
+How does the validator learn that it exists? Blackshear et al. use bytecode semantics to restrict the copying,
+creation and destruction of resources
+\cite{blackshear2020}. The host still determines the granularity of lookups and storage writes.
+
+\subsection{Independence, merge and scheduling}
+
+The frame rule of separation logic makes the state left untouched by a
+local operation explicit \cite{reynolds2002}. A complete extractor is part
+of the read footprint here. Two transactions with disjoint inputs may
+both depend on a predicate range. Serialisability permits executions
+equivalent to some serial order \cite{bernstein1981}. It can accommodate
+a retry after a concurrent insertion. Our unchanged-commit test counts
+that retry as a failure of reuse. Gray et al. give a locking protocol for
+multiple resource granularities and analyse the concurrency cost of
+coarse locks \cite{gray1976}. A coarse version can cause the corresponding
+loss after preparation, even when no lock was held.
+
+Under the availability and merge assumptions of Bailis et al.,
+invariant confluence characterises when coordination can be avoided
+\cite{bailis2015}. The two quota claims fail that test under componentwise
+merge. Whittaker and Hellerstein's interactive checks and segmented
+invariant confluence help identify regions in which local execution is
+safe \cite{whittaker2018}. Allocating rights before an epoch changes the
+region in which a claim is enabled. This explains why the initial offers
+must be held fixed in a comparison with escrow.
+
+The scalable commutativity rule concerns the existence of a conflict-free
+implementation for commutative interface operations under its machine
+model \cite{clements2013}. Tsai et al. correct the proof and check it mechanically \cite{tsai2018}. Requiring both actions to consume a particular
+outpoint restricts the implementation space. Once that choice fixes a
+dependency graph, Brent's work on parallel evaluation \cite{brent1974}
+motivates the separate accounting of work and span. A new batch boundary
+can change the graph itself.
+
+\subsection{Maintaining and authenticating the answer}
+
+The Boolean guard in Section~\ref{sec:dynamic} is an application of the
+dynamic conjunctive-query dichotomy of Berkholz, Keppeler and Schweikardt
+\cite{berkholz2017} and the OMv framework of Henzinger et al.
+\cite{henzinger2015}. The extension to unions and integrity constraints
+\cite{berkholz2018} matters here because a schema restriction can rule out
+the hard matrices. For hierarchical queries, Kara et al. trade
+preprocessing and update time against enumeration delay \cite{kara2023}.
+Ahmad et al. maintain higher-order deltas for frequently updated views
+\cite{ahmad2012}. Both suggest comparing a dispatcher equipped with a
+maintained view against a native index at the same maintenance budget.
+
+Gupta and Mumick choose materialised views under space or maintenance
+constraints in a graph of alternative query plans \cite{gupta2005}.
+Proposition~\ref{thm:choice} fixes a narrower access model. The price of
+one skipped probe can then be traced to a specific family of possible
+edits, even for coded auxiliary data. The result leaves the costs of
+authenticating changes and refreshing pending certificates separate.
+
+Acar et al. track dependencies dynamically to propagate changes
+\cite{acar2010}. Our old-trace argument counts the readers that an edit
+must reach. Stronger dynamic bounds require matching the query and its
+units. P\u{a}tra\c{s}cu and Demaine's cell-probe bounds for partial sums
+and connectivity depend on the allowed operations and word size
+\cite{patrascu2006}. Holm, de Lichtenberg and Thorup obtain polylogarithmic
+amortised updates for dynamic connectivity \cite{holm2001}. Neither
+connectivity result prices enumeration of all rules incident on a vertex
+without a reduction.
+
+Naor and Nissim authenticate dynamic membership and non-membership against
+a short directory commitment \cite{naornissim1998}. Pang et al. verify the
+completeness of relational query results under a publisher and server
+model \cite{pang2005}. Papamanthou, Tamassia and Triandopoulos construct
+publicly verifiable proofs of dynamic set operations under cryptographic
+assumptions \cite{papamanthou2011}. Dryja's hash accumulator authenticates
+UTXO membership with compact verifier state \cite{dryja2019}. A spend may
+require two separate statements, that its input is live and that its list
+of obligations is complete. Even a complete answer at signing time needs
+a rule for acceptance after an intervening edit.
+
+\subsection{Covers by reader sets}
+
+Form a bipartite graph with one vertex per proposal and one per possible
+edit. Join a proposal to an edit if its answer changes. Under exact
+invalidation each version defines a complete bipartite subgraph on its
+readers and its writers. Equation~\eqref{eq:readers} says that these
+subgraphs cover exactly the edges. Conversely, allocating one version
+per subgraph implements any such cover. Pinto's local biclique cover
+number bounds the number of covering subgraphs at a vertex
+\cite{pinto2014}. The certificate model gives the two sides separate
+budgets, $p$ for proposals and $u$ for edits.
+
+With all subsets allowed, exact invalidation asks for a $u$-base of the
+power set. Frein, L\'ev\^eque and Seb\H{o} study bounded unions, including
+the balanced construction and degree questions \cite{frein2008}.
+Ellis and Sudakov prove size optimality results for \emph{disjoint}
+generators, including sufficiently large multiples of a fixed block count
+\cite{ellis2011}. The reader sets written by one edit may overlap. The
+quantity $p$ measures maximum degree, and a nonzero $h$ allows extra
+readers. These distinctions preclude importing an exact optimum for
+Theorem~\ref{thm:arbitrary} from the disjoint case. The layer count
+\eqref{eq:layer} measures how many true scopes one stale set can serve
+under that allowance.
+
+\subsection{Decomposition and its limits}
+
+Winskel and Nielsen relate transition systems, events and partial orders
+\cite{winskel1995}. Zielonka constructs finite asynchronous automata for
+regular trace languages given an independence distribution
+\cite{zielonka1987}. Van Glabbeek, Goltz and Schicke-Uffmann identify a
+structural obstruction to distributing a class of Petri nets under
+branching, step-sensitive observations \cite{glabbeek2013}. Our product
+criterion is sufficient. It assumes a partition and checks whether an
+action remains enabled when a neighbour moves.
+
+The question of whether a system must have a proper component also arises
+in operator theory. The invariant subspace problem asks whether each
+bounded operator on a separable infinite-dimensional complex Hilbert
+space has a nontrivial closed invariant subspace. Enflo's counterexample
+concerns a Banach space \cite{enflo1987}. A recent preprint reports a counterexample on $\ell^2$ and a formalisation
+in a proof assistant
+\cite{subspace2026}. Badea analyses and refines the coupled-block construction
+\cite{badea2026}. Nayak studies related relative invariant subspaces in
+hyperfinite factors \cite{nayak2026}. The analogy ends at the question.
+Invariance under one linear operator supplies no product decomposition of
+labelled actions, and the ledger proofs use no operator-theoretic result.

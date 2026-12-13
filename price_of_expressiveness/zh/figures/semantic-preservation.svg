@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="294" viewBox="0 0 1200 294" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">状态转移与编码的交换图</title>
+<desc id="desc">动作获准执行时，先转移再编码与先编码再转移得到相同后继。</desc>
+<style>text{font-family:"DejaVu Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="1200" height="294" fill="white"/>
+<rect x="79.5" y="11.0" width="285" height="72" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="222" y="59.58" text-anchor="middle" font-size="37" font-weight="700" fill="#006e68">s</text>
+<rect x="79.5" y="210.0" width="285" height="72" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="222" y="258.24" text-anchor="middle" font-size="36" font-weight="700" fill="#455e76">E(s)</text>
+<path d="M222 85 L222 207" stroke="#162f40" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(222 207) rotate(90.0)" fill="#162f40"/>
+<text x="182" y="158" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">E</text>
+<rect x="835.5" y="11.0" width="285" height="72" rx="10" fill="#e5f5f2" stroke="#006e68" stroke-width="3"/>
+<text x="978" y="59.58" text-anchor="middle" font-size="37" font-weight="700" fill="#006e68">s′</text>
+<rect x="835.5" y="210.0" width="285" height="72" rx="10" fill="#eff3f7" stroke="#455e76" stroke-width="3"/>
+<text x="978" y="258.24" text-anchor="middle" font-size="36" font-weight="700" fill="#455e76">E(s′)</text>
+<path d="M978 85 L978 207" stroke="#162f40" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(978 207) rotate(90.0)" fill="#162f40"/>
+<text x="938" y="158" text-anchor="middle" font-size="34" font-weight="700" fill="#162f40">E</text>
+<path d="M367 54 L832 54" stroke="#006e68" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(832 54) rotate(0.0)" fill="#006e68"/>
+<text x="600" y="39" text-anchor="middle" font-size="30" font-weight="400" fill="#006e68">源系统执行动作  a</text>
+<path d="M367 253 L832 253" stroke="#455e76" stroke-width="4"/>
+<path d="M0 0 L-17 -9 V9 Z" transform="translate(832 253) rotate(0.0)" fill="#455e76"/>
+<text x="600" y="238" text-anchor="middle" font-size="30" font-weight="400" fill="#455e76">目标系统执行动作  a</text>
+<text x="600" y="156" text-anchor="middle" font-size="33" font-weight="700" fill="#162f40">同一后继状态</text>
+</svg>

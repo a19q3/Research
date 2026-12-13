@@ -1,0 +1,205 @@
+\section{Dynamic discovery and its costs}
+\label{sec:dynamic}
+
+Consider a transfer of $R_1$ subject to $C_1$ and $C_2$.
+Suppose each rule record contains a scope test. The binding is implicit
+in these tests. Scanning all three records reveals both obligations. A maintained list can supply the two identifiers
+and its length. Now attach $C_3$. The first two entries are still genuine, but the old list now omits
+a required check. Figure~\ref{fig:discovery}
+compares the two representations. They yield the same extractor if
+the index initially lists exactly the positive tests and each installation,
+revision or retirement atomically restores that invariant. Induction on
+edits gives the same answer at every commit snapshot. An index maintained
+by the rule engine itself has the same maintenance obligation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/discovery.pdf}
+\caption{Left, each bit says whether the corresponding rule
+applies to $R_1$. Right, a list for the same snapshot. Adding $C_3$ must
+change the list and its length. Either design may use auxiliary indices,
+whose construction, updates and authentication enter the comparison.}
+\label{fig:discovery}
+\end{figure}
+
+
+
+A discovery request takes an action and an authenticated snapshot and
+returns either the complete obligation set or a Boolean answer for a
+specified guard. The interface also admits authorised updates to active
+predicates, scope incidences, relation state and eligibility views. Using~\eqref{eq:cost}, we distinguish worst-case costs from amortised costs over a stated
+update--query sequence. A cache entry is snapshot-scoped. A version, advice
+field, commitment, prior opening or remote answer used during discovery is
+a counted input when it depends on the state. If a relay supplies freshness
+or completeness, its trust and its maintenance are part of the model.
+
+\subsection{What must change when a query reads less?}
+
+Return to the public anchor and $q$ free rows of Theorem~\ref{thm:probes}.
+Keep the raw incidence bits available for point probes. The only other
+state-dependent input is a maintained $b$-bit string $z$. Queries are read-only.
+Every individual free bit can be flipped in one authorised edit. An
+edit changes that raw bit and may replace $z$ atomically. Define a
+\emph{refresh} as $z'\ne z$, regardless of how many bits change.
+
+\begin{proposition}[Discovery and maintenance]\label{thm:refresh}
+At a fixed snapshot let $J_i\subseteq[m]=\{1,\ldots,m\}$ be the set of columns actually probed
+\emph{in row $i$} when reporting that row, and $F_i$ the columns in
+that row whose individual flips force a refresh. Then
+\begin{equation}\label{eq:refresh}
+ [m]\setminus J_i\subseteq F_i,\qquad |F_i|\ge m-k_i,
+\end{equation}
+where $k_i\le m$ bounds all point probes per query of row $i$.
+For prescribed budgets $k_i$, simultaneously achieving the minimum
+refresh counts at every snapshot is possible with
+$b=\sum_i(m-k_i)$ bits. No smaller budget suffices for those probe bounds.
+\end{proposition}
+
+\begin{proof}
+Flip an unprobed bit of row $i$. If $z$ stayed fixed, the first probe
+would be the same. At every later probe the old answer would force the
+same next decision, even if the probe went to another row. The algorithm
+would stop with the old list, although the flipped column must change
+membership. Thus every such flip changes $z$. The storage bound follows
+from Theorem~\ref{thm:probes}. For each row copy any fixed $m-k_i$ bits
+into $z$, probe the others, and update the copy precisely on a flip of
+a copied bit. This meets both bounds.
+\end{proof}
+
+For a uniformly random next flip among the $qm>0$ free entries and a
+common probe budget $k$, a refresh is necessary with probability at least
+$1-k/m$, at every snapshot. This counts the chance of a change to auxiliary
+state, excluding the base write. It gives no positive charge for proof
+generation or coordination. A packed word, a nonlocal update that rewrites
+other raw entries or a different query primitive needs a separate analysis.
+
+\subsection{Which reads must see an edit?}
+
+Consider a deterministic static snapshot accessor backed by memory words.
+A discovery algorithm has fixed code and a request $i$. It can adaptively
+read addressed words and has no uncharged state-specific input. For this argument let $W_{\rm edit}$ denote the finite set of addresses whose word values change. An edit can change a pointer,
+version or commitment by writing the corresponding word. A word address
+that previously had no value can be handled using a distinguished absent
+value at that address. Define $A_i$ to be the distinct addresses read on
+request $i$ before the update.
+
+\begin{theorem}[Update visibility under complete discovery]
+\label{thm:visibility}
+For every request whose correct answer changes after the update,
+$A_i\cap W_{\rm edit}\ne\varnothing$. If $k$ specified answers change and each word
+occurs in at most $r$ of their pre-update traces, with $r>0$, then the update
+must change at least $\lceil k/r\rceil$ word values. For every $k,r\ge1$
+there is a single-edge lifecycle instance attaining the bound.
+\end{theorem}
+
+\begin{proof}
+Assume a request's old trace avoids $W_{\rm edit}$. The first requested address is
+fixed. Equal answers on that trace force the next address, the stopping
+point and the return value to agree by induction on successive reads.
+This contradicts the required answer change. Count incidences $(i,u)$
+with $u\in A_i\cap W_{\rm edit}$ for the $k$ affected requests. There are at least
+$k$ incidences and at most $r|W_{\rm edit}|$. For attainment, fix a persistent edge
+incident on $k$ labelled resources. Partition the endpoints into groups
+of at most $r$ and store one activity flag per group. Each endpoint's
+query reads its group flag. Installation or retirement atomically flips
+all $\lceil k/r\rceil$ flags. The public topology is fixed, and every
+changed answer is reported with exactly one group read.
+\end{proof}
+
+Disjoint endpoint records give $r=1$. A shared activity flag gives $r=k$
+and a single write suffices. A global root read by everyone also gives
+$r=k$, even if the verifier still needs the full row and a path to the
+root. The bound measures which reads can detect a change. It leaves open
+the cost of reconstructing an answer and obtaining its proof. The group
+construction relies on knowing the incidence topology in advance.
+
+\subsection{Authenticated discovery construction}
+
+For finite universes of at most $n$ resources and $m$ relation identifiers,
+maintain a binary authenticated index of row commitments over the resources.
+Each row is a sparse binary trie over the identifiers. Leaves commit to
+incident identifiers, with distinguished empty hashes at each level. The
+ledger certifies a versioned root and allows edits only through transition
+rules that update the canonical incidence state and commitment atomically.
+A verifier opens the entire nonempty portion of the requested row, using
+empty-subtree markers only for canonical empty commitments, and verifies the
+row path to the root. This establishes completeness relative to the chosen
+root under collision resistance and correct authenticated initialisation
+and updates. It also needs a source of openings for liveness.
+
+A row of degree $d$ can be opened and checked with
+$O(1+\log(n+1)+d\log(m+1))$ hashes or openings, plus the representation
+and processing of its $d$ identifiers. An incidence edit updates one inner
+and one outer path in $O(1+\log(n+1)+\log(m+1))$ hash operations. The
+explicit nonempty paths use $O(n+|B|\log(m+1))$ stored words with fixed
+hash and label widths. An edit affecting $k$ incidences costs at most the
+sum of $k$ such paths. A multiproof can share paths. Predicate code and
+relation payloads can be held separately and their version checks charged
+when they are read. A payload revision that leaves the discovery answer
+unchanged need not alter every row.
+
+An authenticated ordered index offers another way to certify a complete
+range \cite{naornissim1998,pang2005,papamanthou2011}. A succinct proof
+may reduce proof bytes and verifier work if its public statement binds the
+ledger snapshot, the query and the complete answer or verdict. Its prover
+still requires sufficient state or a correctly maintained auxiliary view.
+We charge circuit construction, preprocessing, proof generation, updates,
+and the bound on any additional trust, including a setup or certification
+role. Results about authenticated membership alone give no guarantee about
+a missing applicable relation.
+
+\subsection{A conditional time separation for a composed guard}
+
+Take three independently maintainable relations. $S(x)$ identifies requested
+resources, $B(x,y)$ records their bindings, and $A(y)$ identifies active
+predicates. A transaction is blocked if there exists an active predicate
+incident on a selected resource. Charge each insertion or deletion to one
+of these relations as a single update. A query asks for the Boolean verdict
+at the latest installed state. The selection can be staged as a stateful
+batch definition so its construction is charged by the $S$ updates, outside
+the query. This last condition is essential. A caller that includes an entire
+new selection in every query has a different input and cost model.
+
+\begin{proposition}[Dynamic Boolean guard]
+\label{thm:join}
+Under the online matrix--vector multiplication conjecture, no algorithm in
+the dynamic query model of Berkholz, Keppeler and Schweikardt can maintain
+this guard with both $O(N^{1-\epsilon})$ update time and
+$O(N^{2-\epsilon})$ answer time for any $\epsilon>0$, with $N$ the active
+domain size, for arbitrary insertions and deletions. The conclusion allows
+arbitrary preprocessing in their model.
+\end{proposition}
+
+\begin{proof}
+The blocking condition is the Boolean conjunctive query
+$\exists x,y\;S(x)\wedge B(x,y)\wedge A(y)$. It is its own homomorphic
+core, since the single occurrences of the typed relation symbols fix the
+positions of $x$ and $y$. The sets of atoms containing the two variables
+intersect in $B$ and neither contains the other. The query is therefore
+non-$q$-hierarchical. Apply the Boolean lower bound in Theorem~3.4 of
+\cite{berkholz2017} under the conjecture of \cite{henzinger2015}.
+\end{proof}
+
+Hardness also applies when $B$ is fixed after polynomial preprocessing
+and only the two unary relations change online. Given a Boolean matrix
+$M$, store $B(x,y)$ precisely for its nonzero entries. Each pair of
+online vectors $(u,v)$ changes the selection and active set using at most
+$2n$ updates. The guard returns $u^{\mathsf T}Mv$ over the Boolean
+semiring. With $n$ online vector pairs, the proposed bounds give
+$O(n^{3-\epsilon})$ online time on a domain of at most $2n$ elements,
+contrary to the online vector--matrix--vector consequence of OMv
+\cite{henzinger2015,berkholz2017}. This uses independently variable unary
+sets. The proof does not apply when the interface fixes one set or the
+schema excludes unrestricted incidence matrices.
+
+For a fixed selection consisting of one named resource $x$, maintain a
+counter $c_x=|\{y:B(x,y)\wedge A(y)\}|$. An incidence edit adjusts its
+counter if the predicate is active. An activity edit touches every affected
+endpoint if one maintains all counters eagerly. Queries then cost constant
+time, and the activation work is explicit. For the unrestricted selection,
+a direct dynamic baseline stores an adjacency representation and checks
+incident predicates for selected resources. Dense bitsets instead trade
+space and word-parallel operations for faster scans. A native implementation
+and a dispatcher that both expose the unrestricted query face the same
+conditional bound. Restricting the incidence schema or charging for a new
+selection at query time changes the problem.

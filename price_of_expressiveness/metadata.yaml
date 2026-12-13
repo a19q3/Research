@@ -1,0 +1,74 @@
+schema_version: 1
+id: price-of-expressiveness
+type: research-paper
+slug: price_of_expressiveness
+title: "The Price of Expressiveness: Semantic Preservation, Structural Complexity and Computational Lower Bounds in Generalised UTXO Systems"
+authors:
+  - name: Arthur Zhang
+date: "2026-12-13"
+language: en
+status: research draft
+topics:
+  - generalised UTXO
+  - ledger semantics
+  - validator bindings
+  - obligation discovery
+  - information lower bounds
+  - dynamic query maintenance
+  - authenticated state
+  - transaction independence
+  - certificate invalidation
+  - set systems
+  - bisimulation
+  - local reasoning
+  - workload optimisation
+artifacts:
+  source_tex: paper.tex
+  compiled_pdf: paper.pdf
+  chinese_source: zh/paper.tex
+  chinese_pdf: zh/paper.pdf
+  ledger_model_svg: figures/ledger-model.svg
+  ledger_model_pdf: figures/ledger-model.pdf
+  chinese_ledger_model_svg: zh/figures/ledger-model.svg
+  chinese_ledger_model_pdf: zh/figures/ledger-model.pdf
+  lean: formal/LedgerSemantics.lean
+  finite_evaluator: evidence/evaluate.py
+  maintenance_checks: evidence/maintenance.py
+  diagram_generator: evidence/diagrams.py
+  decomposition: decomposition.tex
+  computational_cost: bounds.tex
+  optimisation: execution.tex
+  evaluation: evaluation.tex
+  version_bounds: certificates.tex
+  reader_families: evidence/versions.py
+  paired_cases: evidence/paired.py
+  figure_generator: evidence/figures.py
+  representations_svg: figures/representations.svg
+  chinese_representations_svg: zh/figures/representations.svg
+  semantic_preservation_svg: figures/semantic-preservation.svg
+  chinese_semantic_preservation_svg: zh/figures/semantic-preservation.svg
+  decomposition_svg: figures/decomposition.svg
+  chinese_decomposition_svg: zh/figures/decomposition.svg
+  execution_svg: figures/execution.svg
+  chinese_execution_svg: zh/figures/execution.svg
+  discovery_svg: figures/discovery.svg
+  chinese_discovery_svg: zh/figures/discovery.svg
+  scope_figure: figures/scope.pdf
+  version_figure: figures/versions.pdf
+  cycle_figure: figures/cycles.pdf
+  fungible_conformance: evidence/fungible-conformance.json
+  dual_asset_conformance: evidence/fungible-vector-conformance.json
+build:
+  working_directory: price_of_expressiveness
+  command: tectonic paper.tex
+  chinese_command: cd zh && tectonic paper.tex
+summary: >
+  A rule installation can invalidate a signed transfer even when its input
+  remains live and its obligations are unchanged. In a generalised UTXO
+  ledger with immutable equality certificates, the sets of version readers
+  determine which transfers survive. The paper bounds checks per proposal
+  under a budget on version replacements, gives a tight advice–probe bound
+  for resource bindings and quantifies which edits must refresh auxiliary
+  information. An exact weighted optimum selects cached bindings under a
+  bit budget. The empirical section compares inline and shared manifests on
+  paired CKB transactions. Lean lemmas and finite checks accompany the proofs.
